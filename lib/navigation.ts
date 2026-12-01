@@ -37,7 +37,7 @@ export type NavGroup = {
   items: NavLink[];
 };
 
-export const LOGIN_URL = "https://azul.zondahealth.com"; // DECISIÓN NAV-2: confirmar URL de la app
+export const LOGIN_URL = "https://acounts.zondahealth.com";
 
 export const DEVELOPERS_URL = "https://zondahealth.readme.io";
 
