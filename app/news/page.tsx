@@ -26,8 +26,8 @@ function articles(locale: Locale) {
       ),
       description: tr(
         locale,
-        "El Cronista cuenta cómo Zonda, nacida en San Juan, conecta información clínica y operativa para hacer más eficiente la gestión de la salud.",
-        "El Cronista reports how Zonda, founded in San Juan, connects clinical and operational information to make health management more efficient.",
+        "El Cronista cuenta cómo Zonda, nacida en Argentina, conecta información clínica y operativa para hacer más eficiente la gestión de la salud.",
+        "El Cronista reports how Zonda, founded in Argentina, connects clinical and operational information to make health management more efficient.",
       ),
       href: "https://www.cronista.com/infotechnology/entreprenerds/healthtech-una-startup-argentina-aplica-la-ia-para-generar-ahorros-en-el-sistema-de-salud/",
     },
@@ -73,7 +73,7 @@ export default async function NewsPage() {
   const description = pageDescription(locale);
 
   return (
-    <main lang={locale} className="min-h-screen bg-background text-foreground">
+    <main lang={locale} className="bg-background text-foreground">
       <UseCaseHero
         eyebrow={tr(locale, "Prensa", "Press")}
         title={tr(locale, "Zonda en las noticias")}

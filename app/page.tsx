@@ -46,7 +46,6 @@ const organizationJsonLd = {
   email: "support@zondahealth.com",
   address: {
     "@type": "PostalAddress",
-    addressLocality: "San Juan",
     addressCountry: "AR",
   },
 };

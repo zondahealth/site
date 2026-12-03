@@ -93,7 +93,7 @@ export async function Footer() {
             >
               support@zondahealth.com
             </a>
-            <p>San Juan, Argentina</p>
+            <p>Argentina</p>
             <p>© {new Date().getFullYear()} Zonda Health</p>
           </div>
           <Link
