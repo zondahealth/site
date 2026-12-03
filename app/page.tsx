@@ -34,14 +34,6 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: "Zonda Health",
       locale: locale === "en" ? "en_US" : "es_AR",
       type: "website",
-      images: [
-        {
-          url: "/assets/home/hero-bg.png",
-          width: 2880,
-          height: 1600,
-          alt: "Zonda Health",
-        },
-      ],
     },
   };
 }

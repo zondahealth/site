@@ -38,6 +38,22 @@ export async function generateMetadata(): Promise<Metadata> {
       template: "%s | Zonda",
     },
     description,
+    openGraph: {
+      siteName: "Zonda Health",
+      type: "website",
+      images: [
+        {
+          url: "/assets/og/share.jpg",
+          width: 1024,
+          height: 534,
+          alt: "Zonda Health",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      images: ["/assets/og/share.jpg"],
+    },
   };
 }
 

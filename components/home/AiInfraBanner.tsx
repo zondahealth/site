@@ -41,8 +41,8 @@ export async function AiInfraBanner() {
           >
             {tr(
               locale,
-              "Datos de salud, tratados como datos de salud.",
-              "Health data, treated as what it is.",
+              "Datos de salud, con la seguridad que corresponde.",
+              "Health Data, treated securely as it should.",
             )}
           </h2>
           <p className="text-lg leading-7 text-primary-foreground/75 sm:text-xl">
