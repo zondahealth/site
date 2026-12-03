@@ -8,7 +8,7 @@ import { CtaBanner } from "@/components/ui/cta-banner/CtaBanner";
 import { UseCaseHero } from "@/components/use-cases/UseCasePrimitives";
 
 const description =
-  "Leé cómo organizaciones de salud usan Zonda para aumentar la productividad, reducir costos y mejorar la experiencia de pacientes y profesionales.";
+  "Internación domiciliaria, una red de prestadores y la continuidad cuando el sistema de un financiador no responde.";
 
 export const metadata: Metadata = {
   title: "Historias de clientes",
@@ -21,7 +21,7 @@ export default function CustomerStoriesPage() {
   return (
     <main lang="es" className="min-h-screen bg-background text-foreground">
       <UseCaseHero
-        title="Las organizaciones que ya están transformando la salud."
+        title="Historias de cómo se usa Zonda."
         copy={description}
         primary={{ label: "Contactar", href: "/contact" }}
       >
@@ -45,8 +45,8 @@ export default function CustomerStoriesPage() {
                 {featuredStory.title}
               </h2>
               <p className="mt-4 max-w-lg text-base leading-7 text-muted-foreground">
-                Una operación de internación domiciliaria conectada, con más
-                visibilidad para coordinación y menos fricción en el campo.
+                Cómo Interdom pasó de auditar de memoria a controlar el consumo
+                por diagnóstico y las visitas que de verdad ocurrieron.
               </p>
               <span className="mt-6 inline-flex w-fit items-center gap-2 rounded-full border border-foreground px-5 py-2.5 text-sm font-semibold transition-colors group-hover:bg-foreground group-hover:text-background">
                 Leer la historia

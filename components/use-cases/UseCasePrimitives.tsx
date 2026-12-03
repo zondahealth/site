@@ -242,7 +242,7 @@ export function InlineLink({
   );
 }
 
-const storyBodyClassName = "group flex flex-col gap-3 outline-none";
+const storyBodyClassName = "group flex h-full w-full flex-col gap-3 outline-none";
 
 export function BenefitStories({
   title,
@@ -303,7 +303,7 @@ export function BenefitStories({
 
             if (!href) {
               return (
-                <li key={item.title} data-slot="story-item">
+                <li key={item.title} data-slot="story-item" className="flex">
                   <div data-slot="story" className={storyBodyClassName}>
                     {body}
                   </div>

@@ -46,7 +46,7 @@ export function Footer() {
   const columns = getFooterColumns();
 
   return (
-    <footer className="bg-[#0b0d12] text-white">
+    <footer className="relative z-10 bg-[#0b0d12] text-white">
       <div className="mx-auto max-w-7xl px-6 py-14 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
         <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-[1.4fr_repeat(5,minmax(0,1fr))]">
           <div className="lg:pr-8">

@@ -25,6 +25,8 @@ type CtaBannerProps = {
   buttonText?: string;
   buttonHref?: string;
   variant?: CtaBannerVariant;
+  /** `prose` matches the width of a long-form story column. */
+  width?: "page" | "prose";
 };
 
 function destination(href?: string) {
@@ -48,14 +50,25 @@ export function CtaBanner({
   buttonText,
   buttonHref = "/contact",
   variant = "default",
+  width = "page",
 }: CtaBannerProps) {
   const lightText = variant === "dark";
   const primaryHref = buttonText ? destination(buttonHref) : undefined;
+  const prose = width === "prose";
 
   return (
-    <section className="px-6 pt-8 pb-24 sm:px-10 sm:pt-10 sm:pb-32 lg:px-16 lg:pt-12 lg:pb-40">
+    <section
+      className={cn(
+        prose
+          ? "px-6 pt-8 pb-12 sm:px-8 sm:pt-10 sm:pb-14"
+          : "px-6 pt-8 pb-24 sm:px-10 sm:pt-10 sm:pb-32 lg:px-16 lg:pt-12 lg:pb-40",
+      )}
+    >
       <Glow
-        className="mx-auto w-full max-w-7xl bg-transparent"
+        className={cn(
+          "mx-auto w-full bg-transparent",
+          prose ? "max-w-2xl" : "max-w-7xl",
+        )}
         colors={ORBIT_BORDER_COLORS}
         radius={16}
         spread={4}
@@ -64,21 +77,31 @@ export function CtaBanner({
       >
         <div
           className={cn(
-            "relative isolate flex min-h-[630px] w-full flex-col items-center justify-center overflow-hidden rounded-lg px-8 py-20 text-center sm:min-h-[720px] sm:px-12 lg:px-16",
+            "relative isolate flex w-full flex-col items-center justify-center overflow-hidden rounded-lg px-8 py-20 text-center sm:px-12",
+            prose
+              ? "min-h-[28rem] lg:px-12"
+              : "min-h-[630px] sm:min-h-[720px] lg:px-16",
             PANEL_FALLBACK_COLORS[variant],
           )}
         >
-          <Image
-            src={PANEL_BACKGROUNDS[variant]}
-            alt=""
-            aria-hidden="true"
-            fill
-            sizes="(min-width: 1280px) 1280px, 100vw"
-            className={cn(
-              "-z-10 object-cover",
-              variant === "default" ? undefined : "scale-110 blur-md",
-            )}
-          />
+          {prose ? (
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 -z-10 bg-[url('/assets/bg/bg-blured-nebula.png')] bg-cover bg-fixed bg-center bg-no-repeat"
+            />
+          ) : (
+            <Image
+              src={PANEL_BACKGROUNDS[variant]}
+              alt=""
+              aria-hidden="true"
+              fill
+              sizes="(min-width: 1280px) 1280px, 100vw"
+              className={cn(
+                "-z-10 object-cover",
+                variant === "default" ? undefined : "scale-110 blur-md",
+              )}
+            />
+          )}
           {/* Soft halo behind the copy so it doesn't blend into the background */}
           <div
             aria-hidden="true"
@@ -91,7 +114,10 @@ export function CtaBanner({
           />
           <h2
             className={cn(
-              "mx-auto max-w-4xl font-display text-4xl font-semibold leading-tight tracking-[-0.04em] sm:text-5xl lg:text-6xl",
+              "mx-auto font-display font-semibold leading-tight tracking-[-0.04em]",
+              prose
+                ? "max-w-xl text-3xl sm:text-4xl"
+                : "max-w-4xl text-4xl sm:text-5xl lg:text-6xl",
               lightText
                 ? "text-white [text-shadow:0_0_32px_rgba(0,0,0,0.45)]"
                 : "text-foreground [text-shadow:0_0_32px_rgba(255,255,255,0.8)]",

@@ -37,7 +37,7 @@ export type NavGroup = {
   items: NavLink[];
 };
 
-export const LOGIN_URL = "https://acounts.zondahealth.com";
+export const LOGIN_URL = "https://accounts.zondahealth.com";
 
 export const DEVELOPERS_URL = "https://zondahealth.readme.io";
 

@@ -20,15 +20,16 @@ export const testimonials: readonly Testimonial[] = [
   },
   {
     id: "ams",
-    title: "AMS por primera vez tiene control de sus operaciones",
+    title:
+      "De una operación fragmentada a un ciclo de ingresos conectado de punta a punta",
     href: "/customer-stories/ams",
-    summary: "Caso de estudio · Operaciones conectadas",
+    summary: "Caso de estudio · Ciclo de ingresos",
     image: "/assets/home/testimonials/t2.png",
     tags: ["revenue-cycle"],
   },
   {
     id: "pami",
-    title: "Profesionales de la salud no se detienen con fallas de PAMI",
+    title: "Cuando los sistemas fallan, la atención no debería detenerse",
     href: "/customer-stories/pami",
     summary: "Caso de estudio · Continuidad operativa",
     image: "/assets/home/testimonials/t3.png",

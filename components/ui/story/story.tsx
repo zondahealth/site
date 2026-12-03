@@ -29,11 +29,14 @@ function Story({
   href,
   ...props
 }: StoryProps) {
-  const classes = cn("group flex flex-col gap-3 outline-none", className);
+  const classes = cn(
+    "group flex h-full w-full flex-col gap-3 outline-none",
+    className,
+  );
 
   if (href == null || href === "" || href === "#") {
     return (
-      <li data-slot="story-item" className={itemClassName}>
+      <li data-slot="story-item" className={cn("flex", itemClassName)}>
         <article data-slot="story" className={classes}>
           {children}
         </article>
@@ -42,7 +45,7 @@ function Story({
   }
 
   return (
-    <li data-slot="story-item" className={itemClassName}>
+    <li data-slot="story-item" className={cn("flex", itemClassName)}>
       <Link data-slot="story" href={href} className={classes} {...props}>
         {children}
       </Link>
@@ -87,7 +90,7 @@ function StoryCTA({
     <span
       data-slot="story-cta"
       className={cn(
-        "inline-flex items-center gap-2.5 self-start text-sm font-medium text-foreground",
+        "mt-auto inline-flex items-center gap-2.5 self-start text-sm font-medium text-foreground",
         className,
       )}
       {...props}

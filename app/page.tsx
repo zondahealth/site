@@ -99,7 +99,7 @@ export default function Home() {
         <section aria-labelledby="testimonials-title" className="px-6 sm:px-10 lg:px-16">
           <div className="mx-auto max-w-7xl">
             <h2 id="testimonials-title" className="font-display text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-              Organizaciones que ya trabajan con Zonda
+              Casos de Zonda en la práctica
             </h2>
             <Testimonials className="mt-12" />
           </div>

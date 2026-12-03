@@ -12,7 +12,7 @@ import { IndustryProducts } from "@/components/industries/IndustryProducts";
 import { IndustryResults } from "@/components/industries/IndustryResults";
 import { CtaBanner } from "@/components/ui/cta-banner/CtaBanner";
 
-const title = "Internación domiciliaria (Home Health)";
+const title = "Internación domiciliaria";
 const description =
   "Organizá visitas, coordiná profesionales y controlá cada paso de la atención domiciliaria desde un solo lugar. Sin planillas, sin llamados, sin sorpresas.";
 
@@ -106,7 +106,7 @@ export default function HomeHealthPage() {
   return (
     <main lang="es" className="overflow-hidden bg-background text-foreground">
       <UseCaseHero
-        eyebrow="Internación domiciliaria (Home Health)"
+        eyebrow="Internación domiciliaria"
         title="Todo tu equipo conectado, desde la oficina hasta el domicilio"
         copy={description}
         primary={{ label: "Hablemos", href: "/contact" }}
