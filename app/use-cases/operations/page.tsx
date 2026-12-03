@@ -15,6 +15,7 @@ import {
 import { CtaBanner } from "@/components/ui/cta-banner/CtaBanner";
 import { getLocale, type Locale } from "@/lib/i18n";
 import { tr } from "@/lib/translate";
+import { shareImage } from "@/lib/share-image";
 
 // DECISIÓN DEL FOUNDER (OPS-1): confirmar que /use-cases/operations queda como caso de uso "Operaciones digitales". Si se descarta, borrar la ruta y redirigir a /industries/home-health.
 
@@ -48,6 +49,7 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       url: "/use-cases/operations",
       locale: locale === "en" ? "en_US" : "es_AR",
+      images: [shareImage],
     },
   };
 }

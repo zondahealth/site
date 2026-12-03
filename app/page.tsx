@@ -10,6 +10,7 @@ import { CtaBanner } from "@/components/ui/cta-banner/CtaBanner";
 import Gradient from "@/components/ui/gradient/Gradient";
 import { getLocale } from "@/lib/i18n";
 import { tr } from "@/lib/translate";
+import { shareImage } from "@/lib/share-image";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
@@ -33,6 +34,7 @@ export async function generateMetadata(): Promise<Metadata> {
       url: "/",
       siteName: "Zonda Health",
       locale: locale === "en" ? "en_US" : "es_AR",
+      images: [shareImage],
       type: "website",
     },
   };

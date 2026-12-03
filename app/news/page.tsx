@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { UseCaseHero } from "@/components/use-cases/UseCasePrimitives";
 import { getLocale, type Locale } from "@/lib/i18n";
 import { tr } from "@/lib/translate";
+import { shareImage } from "@/lib/share-image";
 
 function pageDescription(locale: Locale) {
   return tr(
@@ -64,6 +65,7 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       url: "/news",
       locale: locale === "en" ? "en_US" : "es_AR",
+      images: [shareImage],
     },
   };
 }

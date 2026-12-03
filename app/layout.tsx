@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { BreakpointIndicator } from "@/components/BreakpointIndicator";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { getLocale } from "@/lib/i18n";
+import { shareImage } from "@/lib/share-image";
 import { tr } from "@/lib/translate";
 import "./globals.css";
 
@@ -41,18 +42,11 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       siteName: "Zonda Health",
       type: "website",
-      images: [
-        {
-          url: "/assets/og/share.jpg",
-          width: 1024,
-          height: 534,
-          alt: "Zonda Health",
-        },
-      ],
+      images: [shareImage],
     },
     twitter: {
       card: "summary_large_image",
-      images: ["/assets/og/share.jpg"],
+      images: [shareImage],
     },
   };
 }

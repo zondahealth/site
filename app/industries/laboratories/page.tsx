@@ -12,6 +12,7 @@ import { IndustryProducts } from "@/components/industries/IndustryProducts";
 import { CtaBanner } from "@/components/ui/cta-banner/CtaBanner";
 import { getLocale, type Locale } from "@/lib/i18n";
 import { tr } from "@/lib/translate";
+import { shareImage } from "@/lib/share-image";
 
 // SECTOR SUGERIDO: no listado por el founder; validar. Publicado en la navegación a pedido del equipo antes de esa aprobación.
 
@@ -37,6 +38,7 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       url: "/industries/laboratories",
       locale: locale === "en" ? "en_US" : "es_AR",
+      images: [shareImage],
     },
   };
 }

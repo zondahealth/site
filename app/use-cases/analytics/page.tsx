@@ -14,6 +14,7 @@ import {
 import { CtaBanner } from "@/components/ui/cta-banner/CtaBanner";
 import { getLocale, type Locale } from "@/lib/i18n";
 import { tr } from "@/lib/translate";
+import { shareImage } from "@/lib/share-image";
 
 function pageTitle(locale: Locale) {
   return tr(locale, "Analítica de salud", "Health analytics");
@@ -41,6 +42,7 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       url: "/use-cases/analytics",
       locale: locale === "en" ? "en_US" : "es_AR",
+      images: [shareImage],
     },
   };
 }

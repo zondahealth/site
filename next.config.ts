@@ -1,6 +1,19 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async headers() {
+    return [
+      {
+        source: "/assets/og/share.jpg",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=604800",
+          },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return [
       // Rutas movidas dentro del sitio nuevo (301). Sin prefijo /[locale]:
