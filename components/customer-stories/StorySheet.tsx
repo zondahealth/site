@@ -1,10 +1,14 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 
+import { getLocale } from "@/lib/i18n";
+
 /** Long-form story pages: a rounded sheet over the nebula, inset from the viewport. */
-export function StorySheet({ children }: { children: ReactNode }) {
+export async function StorySheet({ children }: { children: ReactNode }) {
+  const locale = await getLocale();
+
   return (
-    <main lang="es" className="relative isolate px-3 text-foreground sm:px-5 lg:px-8">
+    <main lang={locale} className="relative isolate px-3 text-foreground sm:px-5 lg:px-8">
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10">
         <Image
           src="/assets/home/hero-nebula.jpg"

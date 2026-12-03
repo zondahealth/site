@@ -2,12 +2,15 @@ import Link from "next/link";
 
 import { Button } from "@/components/ui/button/button";
 import { SectionIntro } from "@/components/use-cases/UseCasePrimitives";
+import { getLocale } from "@/lib/i18n";
 import { industryGroups, isLiveRoute, liveOnly } from "@/lib/navigation";
+import { tr } from "@/lib/translate";
 
 const MIN_LIVE_SECTORS = 3;
 const solutionsHref = "/solutions";
 
-export function SectorsBanner() {
+export async function SectorsBanner() {
+  const locale = await getLocale();
   const sectors = liveOnly(industryGroups.flatMap((group) => group.items));
 
   if (sectors.length < MIN_LIVE_SECTORS || !isLiveRoute(solutionsHref)) {
@@ -16,14 +19,22 @@ export function SectorsBanner() {
 
   return (
     <section
-      aria-label="Sectores"
+      aria-label={tr(locale, "Sectores", "Sectors")}
       className="px-6 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-24"
     >
       <div className="mx-auto max-w-7xl">
         <SectionIntro
           centered
-          title="Soluciones para cada sector de la salud"
-          copy="Mirá cómo Zonda se adapta a cada tipo de organización."
+          title={tr(
+            locale,
+            "Soluciones para cada sector de la salud",
+            "Solutions for every healthcare sector",
+          )}
+          copy={tr(
+            locale,
+            "Mirá cómo Zonda se adapta a cada tipo de organización.",
+            "See how Zonda adapts to each type of organization.",
+          )}
           className="max-w-3xl"
         />
 
@@ -44,7 +55,7 @@ export function SectorsBanner() {
                     ) : null}
                   </span>
                   <span className="min-w-0 text-sm font-medium leading-snug text-[#1a2a3d]">
-                    {sector.title}
+                    {tr(locale, sector.title)}
                   </span>
                 </div>
               </li>
@@ -54,7 +65,9 @@ export function SectorsBanner() {
 
         <div className="mt-10 flex justify-center">
           <Button variant="black" asChild>
-            <Link href={solutionsHref}>Ver todas las soluciones</Link>
+            <Link href={solutionsHref}>
+              {tr(locale, "Ver todas las soluciones", "See all solutions")}
+            </Link>
           </Button>
         </div>
       </div>

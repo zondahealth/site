@@ -3,7 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { Check, ChevronDown, type LucideIcon } from "lucide-react";
 
+import { getLocale } from "@/lib/i18n";
 import { isLiveRoute } from "@/lib/navigation";
+import { tr } from "@/lib/translate";
 import { Button } from "@/components/ui/button/button";
 import { Card, CardContent, CardTitle } from "@/components/ui/card/card";
 import {
@@ -582,8 +584,8 @@ export function CapabilityGrid({
   );
 }
 
-export function FaqList({
-  title = "Tus preguntas, respondidas",
+export async function FaqList({
+  title,
   copy,
   items,
   inverse = false,
@@ -600,6 +602,10 @@ export function FaqList({
   }[];
   inverse?: boolean;
 }) {
+  const locale = await getLocale();
+  const heading =
+    title ??
+    tr(locale, "Tus preguntas, respondidas", "Your questions, answered");
   const jsonLdItems = items.flatMap((item) => {
     if (item.jsonLd === false) return [];
     const answer =
@@ -628,7 +634,7 @@ export function FaqList({
         <SectionIntro
           centered
           inverse={inverse}
-          title={title}
+          title={heading}
           copy={copy}
           className="max-w-3xl"
         />
@@ -696,7 +702,7 @@ function CtaAnchor({ href, ...props }: ComponentProps<"a"> & { href: string }) {
   return <Link href={href} {...props} />;
 }
 
-export function RelatedLinks({
+export async function RelatedLinks({
   title,
   links,
   widthClassName = "max-w-7xl",
@@ -707,12 +713,15 @@ export function RelatedLinks({
   widthClassName?: string;
   inverse?: boolean;
 }) {
+  const locale = await getLocale();
   const visible = links.filter((link) => isLiveRoute(link.href));
   if (visible.length === 0) return null;
 
   return (
     <nav
-      aria-label={title ?? "Páginas relacionadas"}
+      aria-label={
+        title ?? tr(locale, "Páginas relacionadas", "Related pages")
+      }
       className="px-6 py-10 sm:px-10 lg:px-16"
     >
       {title ? (

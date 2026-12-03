@@ -1,16 +1,19 @@
 import Shader from "@/components/ui/shader/Shader";
+import { getLocale } from "@/lib/i18n";
+import { tr } from "@/lib/translate";
 
 const stats = [
-  { value: "+30%", label: "Ahorro en costos operativos" },
-  { value: "+40%", label: "Reducción en tiempos de espera" },
-  { value: "+35%", label: "Reducción en errores médicos" },
-  { value: "+30%", label: "Detección de fraude" },
+  { value: "+30%", label: "Ahorro en costos operativos", labelEn: "Operating cost savings" },
+  { value: "+40%", label: "Reducción en tiempos de espera", labelEn: "Reduction in wait times" },
+  { value: "+35%", label: "Reducción en errores médicos", labelEn: "Reduction in medical errors" },
+  { value: "+30%", label: "Detección de fraude", labelEn: "Fraud detection" },
 ] as const;
 
-export function ResultsBanner() {
+export async function ResultsBanner() {
+  const locale = await getLocale();
   return (
     <section
-      aria-label="Resultados"
+      aria-label={tr(locale, "Resultados", "Results")}
       className="relative isolate z-10 -mt-32 bg-transparent px-6 pb-20 sm:-mt-40 sm:px-10 sm:pb-24 lg:-mt-48 lg:px-16 lg:pb-28"
     >
       <div
@@ -36,15 +39,21 @@ export function ResultsBanner() {
 
       <div className="relative z-10 mx-auto mt-52 flex max-w-3xl flex-col items-center text-center sm:mt-64 lg:mt-80">
         <p className="mb-3 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
-          Resultados
+          {tr(locale, "Resultados", "Results")}
         </p>
         <h2 className="font-display text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-          Mejorá tus resultados y el servicio a tus pacientes.
+          {tr(
+            locale,
+            "Mejorá tus resultados y el servicio a tus pacientes.",
+            "Improve your results and the service you give your patients.",
+          )}
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-          Organizaciones eligen Zonda porque se integra fácilmente, está
-          operativo desde el primer día y genera trazabilidad en tiempo real,
-          adaptado a Latinoamérica.
+          {tr(
+            locale,
+            "Organizaciones eligen Zonda porque se integra fácilmente, está operativo desde el primer día y genera trazabilidad en tiempo real, adaptado a Latinoamérica.",
+            "Organizations choose Zonda because it integrates easily, is operational from day one, and creates real-time traceability, adapted to Latin America.",
+          )}
         </p>
 
         {/* VALIDAR: cifras publicadas en zondahealth.com; confirmar fuente y metodología */}
@@ -58,7 +67,7 @@ export function ResultsBanner() {
                 {stat.value}
               </dt>
               <dd className="max-w-[12rem] text-sm font-semibold leading-snug text-foreground">
-                {stat.label}
+                {tr(locale, stat.label, stat.labelEn)}
               </dd>
             </div>
           ))}

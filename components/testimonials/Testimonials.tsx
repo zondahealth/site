@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
+import { useTx } from "@/components/LanguageProvider";
 import { Pending } from "@/components/ui/pending/Pending";
 import { Story, StoryCTA, StoryMedia, StoryTitle } from "@/components/ui/story/story";
 import { cn } from "@/components/ui/utils";
@@ -21,6 +22,7 @@ type TestimonialsProps = {
 };
 
 export function Testimonials({ filter, className }: TestimonialsProps) {
+  const tx = useTx();
   const filterKey = filter?.join("\0") ?? "";
   const items = useMemo(
     () => filterTestimonials(filterKey ? filterKey.split("\0") : undefined),
@@ -96,14 +98,14 @@ export function Testimonials({ filter, className }: TestimonialsProps) {
       {showControls ? (
         <div className="mb-4 flex justify-end gap-2">
           <CarouselButton
-            label="Historia anterior"
+            label={tx("Historia anterior", "Previous story")}
             disabled={!canPrev}
             onClick={() => scrollToCard(-1)}
           >
             <ArrowLeft aria-hidden="true" className="size-4" strokeWidth={2} />
           </CarouselButton>
           <CarouselButton
-            label="Historia siguiente"
+            label={tx("Historia siguiente", "Next story")}
             disabled={!canNext}
             onClick={() => scrollToCard(1)}
           >
@@ -114,7 +116,7 @@ export function Testimonials({ filter, className }: TestimonialsProps) {
 
       <ul
         ref={scrollerRef}
-        aria-label="Historias de clientes"
+        aria-label={tx("Historias de clientes", "Customer stories")}
         className="flex touch-pan-y gap-6 overflow-hidden"
       >
         {items.map((story) => {
@@ -137,15 +139,19 @@ export function Testimonials({ filter, className }: TestimonialsProps) {
                   sizes="50vw"
                 />
               </StoryMedia>
-              <StoryTitle>{story.title}</StoryTitle>
+              <StoryTitle>{tx(story.title, story.titleEn)}</StoryTitle>
               {story.summary ? (
-                <p className="text-sm text-muted-foreground">{story.summary}</p>
+                <p className="text-sm text-muted-foreground">
+                  {tx(story.summary, story.summaryEn)}
+                </p>
               ) : null}
               {href ? (
-                <StoryCTA className="mt-auto">Leer la historia</StoryCTA>
+                <StoryCTA className="mt-auto">
+                  {tx("Leer la historia", "Read the story")}
+                </StoryCTA>
               ) : (
                 <span className="mt-auto self-start text-sm">
-                  <Pending>Historia en preparación</Pending>
+                  <Pending>{tx("Historia en preparación", "Story in preparation")}</Pending>
                 </span>
               )}
             </Story>

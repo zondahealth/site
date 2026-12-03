@@ -5,11 +5,17 @@ import { Banner } from "@/components/ui/banner/banner";
 import { Button } from "@/components/ui/button/button";
 import Glow from "@/components/ui/glow/Glow";
 import { ORBIT_BORDER_COLORS } from "@/components/ui/glow/colors";
+import { getLocale } from "@/lib/i18n";
+import { tr } from "@/lib/translate";
 import { DOCS_URL } from "@/lib/navigation";
-const screenshotAlt =
-  "Editor con GET /v2/patients/{id}/timeline en TypeScript y la respuesta JSON de una alerta de interacción medicamentosa.";
 
-export function ApiBanner() {
+export async function ApiBanner() {
+  const locale = await getLocale();
+  const screenshotAlt = tr(
+    locale,
+    "Editor con GET /v2/patients/{id}/timeline en TypeScript y la respuesta JSON de una alerta de interacción medicamentosa.",
+    "Editor showing GET /v2/patients/{id}/timeline in TypeScript and the JSON response for a drug-interaction alert.",
+  );
   return (
     <section aria-labelledby="api-title" className="px-6 py-8 sm:px-10 md:px-16">
       <Glow
@@ -24,14 +30,22 @@ export function ApiBanner() {
         >
           <div className="mx-auto flex max-w-2xl flex-col items-center gap-4">
             <h2 id="api-title" className="font-display text-3xl font-medium leading-tight tracking-tight text-white md:text-4xl xl:text-5xl">
-              Construí sobre los datos de toda tu red.
+              {tr(
+                locale,
+                "Construí sobre los datos de toda tu red.",
+                "Build on the data across your whole network.",
+              )}
             </h2>
             <p className="text-base leading-7 text-white/70 md:text-lg">
-              Tus equipos de tecnología acceden a la misma información unificada desde sus propios sistemas, con una sola API.
+              {tr(
+                locale,
+                "Tus equipos de tecnología acceden a la misma información unificada desde sus propios sistemas, con una sola API.",
+                "Your technology teams access the same unified information from their own systems, with a single API.",
+              )}
             </p>
             <div className="mt-2 flex flex-wrap justify-center gap-3">
               <Button variant="black" asChild>
-                <Link href={DOCS_URL}>Ver API</Link>
+                <Link href={DOCS_URL}>{tr(locale, "Ver API", "See the API")}</Link>
               </Button>
             </div>
           </div>

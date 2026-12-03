@@ -6,24 +6,61 @@ import { ArrowRight } from "lucide-react";
 import { testimonials } from "@/components/testimonials/stories";
 import { CtaBanner } from "@/components/ui/cta-banner/CtaBanner";
 import { UseCaseHero } from "@/components/use-cases/UseCasePrimitives";
+import { getLocale, type Locale } from "@/lib/i18n";
+import { tr } from "@/lib/translate";
 
-const description =
-  "Internación domiciliaria, una red de prestadores y la continuidad cuando el sistema de un financiador no responde.";
+function pageDescription(locale: Locale) {
+  return tr(
+    locale,
+    "Internación domiciliaria, una red de prestadores y la continuidad cuando el sistema de un financiador no responde.",
+    "Home health, a provider network, and continuity when a payer's system does not respond.",
+  );
+}
 
-export const metadata: Metadata = {
-  title: "Historias de clientes",
-  description,
-};
+function storyTitle(locale: Locale, id: string, title: string) {
+  const english: Record<string, string> = {
+    interdom: "Interdom transforms its organization and runs more efficiently",
+    ams: "From a fragmented operation to a revenue cycle connected end to end",
+    pami: "When systems fail, care should not stop",
+  };
 
-export default function CustomerStoriesPage() {
+  return tr(locale, title, english[id]);
+}
+
+function storySummary(locale: Locale, id: string, summary: string) {
+  const english: Record<string, string> = {
+    interdom: "Home health · −23% operating costs",
+    ams: "Case study · Revenue cycle",
+    pami: "Case study · Operational continuity",
+  };
+
+  return tr(locale, summary, english[id]);
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+
+  return {
+    title: tr(locale, "Historias de clientes"),
+    description: pageDescription(locale),
+  };
+}
+
+export default async function CustomerStoriesPage() {
+  const locale = await getLocale();
   const [featuredStory, ...otherStories] = testimonials;
+  const description = pageDescription(locale);
 
   return (
-    <main lang="es" className="min-h-screen bg-background text-foreground">
+    <main lang={locale} className="min-h-screen bg-background text-foreground">
       <UseCaseHero
-        title="Historias de cómo se usa Zonda."
+        title={tr(
+          locale,
+          "Historias de cómo se usa Zonda.",
+          "Stories of how Zonda is used.",
+        )}
         copy={description}
-        primary={{ label: "Contactar", href: "/contact" }}
+        primary={{ label: tr(locale, "Contactar"), href: "/contact" }}
       >
         {featuredStory?.href ? (
           <Link
@@ -33,7 +70,11 @@ export default function CustomerStoriesPage() {
             <div className="relative aspect-[1425/847] overflow-hidden bg-[#dce7f7] lg:aspect-auto">
               <Image
                 src={featuredStory.image}
-                alt="Equipo de Interdom en una jornada de trabajo"
+                alt={tr(
+                  locale,
+                  "Equipo de Interdom en una jornada de trabajo",
+                  "The Interdom team during a workday",
+                )}
                 fill
                 priority
                 sizes="(min-width: 1024px) 60vw, 100vw"
@@ -42,14 +83,17 @@ export default function CustomerStoriesPage() {
             </div>
             <div className="flex flex-col justify-center px-7 py-9 sm:px-12 sm:py-12 lg:px-10 lg:py-10">
               <h2 className="max-w-md font-display text-2xl font-semibold leading-tight tracking-[-0.035em] sm:text-3xl">
-                {featuredStory.title}
+                {storyTitle(locale, featuredStory.id, featuredStory.title)}
               </h2>
               <p className="mt-4 max-w-lg text-base leading-7 text-muted-foreground">
-                Cómo Interdom pasó de auditar de memoria a controlar el consumo
-                por diagnóstico y las visitas que de verdad ocurrieron.
+                {tr(
+                  locale,
+                  "Cómo Interdom pasó de auditar de memoria a controlar el consumo por diagnóstico y las visitas que de verdad ocurrieron.",
+                  "How Interdom went from auditing from memory to controlling consumption by diagnosis and the visits that actually happened.",
+                )}
               </p>
               <span className="mt-6 inline-flex w-fit items-center gap-2 rounded-full border border-foreground px-5 py-2.5 text-sm font-semibold transition-colors group-hover:bg-foreground group-hover:text-background">
-                Leer la historia
+                {tr(locale, "Leer la historia", "Read the story")}
                 <ArrowRight aria-hidden="true" className="size-4" />
               </span>
             </div>
@@ -61,7 +105,11 @@ export default function CustomerStoriesPage() {
         <div className="mx-auto max-w-7xl">
           <div className="max-w-2xl">
             <h2 className="font-display text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">
-              Resultados que mantienen la atención en movimiento.
+              {tr(
+                locale,
+                "Resultados que mantienen la atención en movimiento.",
+                "Results that keep care moving.",
+              )}
             </h2>
           </div>
 
@@ -83,13 +131,15 @@ export default function CustomerStoriesPage() {
                 </div>
                 <div className="p-6 sm:p-8">
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-secondary">
-                    {story.summary}
+                    {story.summary
+                      ? storySummary(locale, story.id, story.summary)
+                      : null}
                   </p>
                   <h3 className="mt-4 font-display text-xl font-semibold leading-snug tracking-[-0.025em] sm:text-2xl">
-                    {story.title}
+                    {storyTitle(locale, story.id, story.title)}
                   </h3>
                   <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold">
-                    Leer la historia
+                    {tr(locale, "Leer la historia", "Read the story")}
                     <ArrowRight
                       aria-hidden="true"
                       className="size-4 transition-transform group-hover:translate-x-1"
@@ -103,9 +153,17 @@ export default function CustomerStoriesPage() {
       </section>
 
       <CtaBanner
-        title="¿Querés que tu historia sea la próxima?"
-        subtitle="Contanos qué querés resolver y lo vemos juntos."
-        buttonText="Hablemos"
+        title={tr(
+          locale,
+          "¿Querés que tu historia sea la próxima?",
+          "Want your story to be the next one?",
+        )}
+        subtitle={tr(
+          locale,
+          "Contanos qué querés resolver y lo vemos juntos.",
+          "Tell us what you want to solve and we'll look at it with you.",
+        )}
+        buttonText={tr(locale, "Hablemos", "Let's talk")}
       />
     </main>
   );

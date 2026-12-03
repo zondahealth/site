@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { ArrowRight, Check, ChevronDown, LoaderCircle } from "lucide-react";
 
+import { useTx } from "@/components/LanguageProvider";
 import { Button } from "@/components/ui/button/button";
 import { cn } from "@/components/ui/utils";
 
@@ -12,12 +13,28 @@ type Status = "idle" | "sending" | "sent" | "error";
 /** `light` on white cards and regular pages, `dark` straight on skies and deep backgrounds. */
 type ContactFormTone = "light" | "dark";
 
-const TOPICS = [
-  "Quiero ver una demo",
-  "Integrar mis sistemas",
-  "Soy de la prensa",
-  "Otra consulta",
-];
+type Tx = (es: string, en?: string) => string;
+
+function topics(tx: Tx) {
+  return [
+    {
+      value: "Quiero ver una demo",
+      label: tx("Quiero ver una demo", "I want to see a demo"),
+    },
+    {
+      value: "Integrar mis sistemas",
+      label: tx("Integrar mis sistemas", "Integrate my systems"),
+    },
+    {
+      value: "Soy de la prensa",
+      label: tx("Soy de la prensa", "I'm with the press"),
+    },
+    {
+      value: "Otra consulta",
+      label: tx("Otra consulta", "Another question"),
+    },
+  ];
+}
 
 const tones = {
   light: {
@@ -58,6 +75,8 @@ function Field({
   className?: string;
   children: React.ReactNode;
 }) {
+  const tx = useTx();
+
   return (
     <label
       className={cn(
@@ -68,7 +87,9 @@ function Field({
     >
       <span className={cn("block text-xs font-medium", tones[tone].label)}>
         {label}
-        {optional ? <span className="opacity-70"> (opcional)</span> : null}
+        {optional ? (
+          <span className="opacity-70"> {tx("(opcional)", "(optional)")}</span>
+        ) : null}
       </span>
       {children}
     </label>
@@ -84,9 +105,14 @@ type ContactFormProps = {
 
 export function ContactForm({
   tone = "light",
-  title = "Contanos qué necesitás",
+  title,
   className,
 }: ContactFormProps) {
+  const tx = useTx();
+  const heading =
+    title === undefined
+      ? tx("Contanos qué necesitás", "Tell us what you need")
+      : title;
   const [status, setStatus] = React.useState<Status>("idle");
   const sending = status === "sending";
   const t = tones[tone];
@@ -147,10 +173,13 @@ export function ContactForm({
             t.title,
           )}
         >
-          ¡Listo! Recibimos tu mensaje.
+          {tx("¡Listo! Recibimos tu mensaje.", "Done! We received your message.")}
         </h2>
         <p className={cn("mt-3 max-w-sm leading-relaxed", t.muted)}>
-          Alguien del equipo te va a responder a la brevedad.
+          {tx(
+            "Alguien del equipo te va a responder a la brevedad.",
+            "Someone on the team will get back to you shortly.",
+          )}
         </p>
         <button
           type="button"
@@ -160,7 +189,7 @@ export function ContactForm({
             t.link,
           )}
         >
-          Enviar otro mensaje
+          {tx("Enviar otro mensaje", "Send another message")}
         </button>
       </div>
     );
@@ -168,19 +197,19 @@ export function ContactForm({
 
   return (
     <form onSubmit={handleSubmit} className={className}>
-      {title ? (
+      {heading ? (
         <h2
           className={cn(
             "mb-8 font-display text-2xl font-semibold tracking-[-0.03em] sm:text-3xl",
             t.title,
           )}
         >
-          {title}
+          {heading}
         </h2>
       ) : null}
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Nombre" tone={tone}>
+        <Field label={tx("Nombre", "First name")} tone={tone}>
           <input
             name="firstName"
             type="text"
@@ -191,7 +220,7 @@ export function ContactForm({
             className={inputClass}
           />
         </Field>
-        <Field label="Apellido" tone={tone}>
+        <Field label={tx("Apellido", "Last name")} tone={tone}>
           <input
             name="lastName"
             type="text"
@@ -202,19 +231,19 @@ export function ContactForm({
             className={inputClass}
           />
         </Field>
-        <Field label="Email de trabajo" tone={tone}>
+        <Field label={tx("Email de trabajo", "Work email")} tone={tone}>
           <input
             name="email"
             type="email"
             required
             maxLength={200}
             autoComplete="email"
-            placeholder="nombre@organizacion.com"
+            placeholder={tx("nombre@organizacion.com", "name@organization.com")}
             disabled={sending}
             className={inputClass}
           />
         </Field>
-        <Field label="Organización" tone={tone}>
+        <Field label={tx("Organización", "Organization")} tone={tone}>
           <input
             name="organization"
             type="text"
@@ -225,7 +254,7 @@ export function ContactForm({
             className={inputClass}
           />
         </Field>
-        <Field label="Motivo" tone={tone}>
+        <Field label={tx("Motivo", "Reason")} tone={tone}>
           <select
             name="topic"
             required
@@ -234,11 +263,11 @@ export function ContactForm({
             className={cn(inputClass, "cursor-pointer appearance-none pr-8", t.option)}
           >
             <option value="" disabled>
-              Elegí una opción
+              {tx("Elegí una opción", "Choose an option")}
             </option>
-            {TOPICS.map((topic) => (
-              <option key={topic} value={topic}>
-                {topic}
+            {topics(tx).map((topic) => (
+              <option key={topic.value} value={topic.value}>
+                {topic.label}
               </option>
             ))}
           </select>
@@ -247,7 +276,7 @@ export function ContactForm({
             className={cn("pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2", t.label)}
           />
         </Field>
-        <Field label="Teléfono" optional tone={tone}>
+        <Field label={tx("Teléfono", "Phone")} optional tone={tone}>
           <input
             name="phone"
             type="tel"
@@ -257,13 +286,16 @@ export function ContactForm({
             className={inputClass}
           />
         </Field>
-        <Field label="Mensaje" tone={tone} className="sm:col-span-2">
+        <Field label={tx("Mensaje", "Message")} tone={tone} className="sm:col-span-2">
           <textarea
             name="message"
             required
             rows={3}
             maxLength={5000}
-            placeholder="¿Qué datos querés conectar? ¿Qué querés resolver?"
+            placeholder={tx(
+              "¿Qué datos querés conectar? ¿Qué querés resolver?",
+              "What data do you want to connect? What do you want to solve?",
+            )}
             disabled={sending}
             className={cn(inputClass, "min-h-20 resize-none")}
           />
@@ -273,7 +305,7 @@ export function ContactForm({
       {/* Honeypot: oculto para personas, tentador para bots. */}
       <div aria-hidden="true" className="hidden">
         <label>
-          Sitio web
+          {tx("Sitio web", "Website")}
           <input name="website" type="text" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
@@ -287,13 +319,13 @@ export function ContactForm({
           className={cn("mt-1 size-4 shrink-0", t.checkbox)}
         />
         <span>
-          Leí y acepto la{" "}
+          {tx("Leí y acepto la", "I have read and accept the")}{" "}
           <Link
             href="/privacy-policy"
             target="_blank"
             className={cn("font-medium underline underline-offset-4", t.link)}
           >
-            política de privacidad de Zonda
+            {tx("política de privacidad de Zonda", "Zonda privacy policy")}
           </Link>
           .
         </span>
@@ -302,12 +334,12 @@ export function ContactForm({
       <Button type="submit" variant="primary" disabled={sending} className="mt-7">
         {sending ? (
           <>
-            Enviando
+            {tx("Enviando", "Sending")}
             <LoaderCircle aria-hidden="true" className="animate-spin" />
           </>
         ) : (
           <>
-            Hablar con el equipo
+            {tx("Hablar con el equipo", "Talk to the team")}
             <ArrowRight aria-hidden="true" />
           </>
         )}
@@ -315,7 +347,10 @@ export function ContactForm({
 
       {status === "error" ? (
         <p role="alert" className={cn("mt-5 text-sm font-medium", t.error)}>
-          No pudimos enviar tu mensaje. Probá de nuevo o escribinos a{" "}
+          {tx(
+            "No pudimos enviar tu mensaje. Probá de nuevo o escribinos a",
+            "We couldn't send your message. Try again or write to us at",
+          )}{" "}
           <a href="mailto:support@zondahealth.com" className="underline underline-offset-4">
             support@zondahealth.com
           </a>

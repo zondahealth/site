@@ -2,7 +2,9 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 
 import { Logo } from "@/components/layout/Logo";
+import { getLocale } from "@/lib/i18n";
 import { getFooterColumns } from "@/lib/navigation";
+import { tr } from "@/lib/translate";
 
 function FooterAnchor({
   href,
@@ -42,7 +44,8 @@ function FooterAnchor({
   );
 }
 
-export function Footer() {
+export async function Footer() {
+  const locale = await getLocale();
   const columns = getFooterColumns();
 
   return (
@@ -67,12 +70,14 @@ export function Footer() {
                 id={`footer-${column.title.toLowerCase().replace(/\s+/g, "-")}`}
                 className="mb-4 text-sm font-medium text-white/90"
               >
-                {column.title}
+                {tr(locale, column.title)}
               </h2>
               <ul className="flex flex-col gap-2.5">
                 {column.links.map((link) => (
                   <li key={link.label}>
-                    <FooterAnchor href={link.href}>{link.label}</FooterAnchor>
+                    <FooterAnchor href={link.href}>
+                      {tr(locale, link.label)}
+                    </FooterAnchor>
                   </li>
                 ))}
               </ul>
@@ -95,7 +100,7 @@ export function Footer() {
             href="/contact"
             className="w-fit text-sm text-white/55 transition-colors hover:text-white focus-visible:text-white"
           >
-            Contacto
+            {tr(locale, "Contacto")}
           </Link>
         </div>
       </div>

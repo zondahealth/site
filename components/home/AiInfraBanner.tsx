@@ -3,8 +3,11 @@ import Link from "next/link";
 
 import { Banner } from "@/components/ui/banner/banner";
 import { Button } from "@/components/ui/button/button";
+import { getLocale } from "@/lib/i18n";
+import { tr } from "@/lib/translate";
 
-export function AiInfraBanner() {
+export async function AiInfraBanner() {
+  const locale = await getLocale();
   return (
     <section aria-labelledby="ai-title" className="mx-4 sm:mx-10">
       <Banner
@@ -36,14 +39,23 @@ export function AiInfraBanner() {
             id="ai-title"
             className="font-display text-4xl font-medium leading-[1.08] text-primary-foreground lg:text-5xl"
           >
-            Datos de salud, tratados como datos de salud.
+            {tr(
+              locale,
+              "Datos de salud, tratados como datos de salud.",
+              "Health data, treated as what it is.",
+            )}
           </h2>
           <p className="text-lg leading-7 text-primary-foreground/75 sm:text-xl">
-            Zonda deja los datos de tu organización listos para que la IA
-            pueda usarlos.
+            {tr(
+              locale,
+              "Zonda deja los datos de tu organización listos para que la IA pueda usarlos.",
+              "Zonda gets your organization's data ready for AI to use.",
+            )}
           </p>
           <Button variant="black" asChild>
-            <Link href="/use-cases/ai-agents">Ver IA sobre datos de salud</Link>
+            <Link href="/use-cases/ai-agents">
+              {tr(locale, "Ver IA sobre datos de salud", "See AI on health data")}
+            </Link>
           </Button>
         </div>
         <Image

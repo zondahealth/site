@@ -1,3 +1,5 @@
+import { getLocale } from "@/lib/i18n";
+import { tr } from "@/lib/translate";
 import { cn } from "@/components/ui/utils";
 
 type ImagePlaceholderProps = {
@@ -14,7 +16,7 @@ type ImagePlaceholderProps = {
   className?: string;
 };
 
-export function ImagePlaceholder({
+export async function ImagePlaceholder({
   width,
   height,
   label,
@@ -22,10 +24,13 @@ export function ImagePlaceholder({
   tone = "light",
   className,
 }: ImagePlaceholderProps) {
+  const locale = await getLocale();
+  const pending = tr(locale, "Imagen pendiente", "Image pending");
+
   return (
     <div
       role="img"
-      aria-label={`Imagen pendiente (${width}×${height}): ${label}`}
+      aria-label={`${pending} (${width}×${height}): ${label}`}
       data-slot="image-placeholder"
       className={cn(
         "relative flex items-center justify-center overflow-hidden rounded-[inherit] border border-dashed text-center",

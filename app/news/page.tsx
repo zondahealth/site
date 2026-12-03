@@ -2,55 +2,89 @@ import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 
 import { UseCaseHero } from "@/components/use-cases/UseCasePrimitives";
+import { getLocale, type Locale } from "@/lib/i18n";
+import { tr } from "@/lib/translate";
 
-const description =
-  "Lo que la prensa cuenta sobre cómo Zonda aplica IA e interoperabilidad para hacer más eficiente la gestión de la salud.";
+function pageDescription(locale: Locale) {
+  return tr(
+    locale,
+    "Lo que la prensa cuenta sobre cómo Zonda aplica IA e interoperabilidad para hacer más eficiente la gestión de la salud.",
+    "What the press reports about how Zonda applies AI and interoperability to make health management more efficient.",
+  );
+}
 
-export const metadata: Metadata = {
-  title: "Zonda en las noticias",
-  description,
-  alternates: { canonical: "/news" },
-  openGraph: {
-    title: "Zonda en las noticias | Zonda Health",
+function articles(locale: Locale) {
+  return [
+    {
+      outlet: "El Cronista",
+      date: tr(locale, "22 de enero de 2026", "January 22, 2026"),
+      isoDate: "2026-01-22",
+      title: tr(
+        locale,
+        "Healthtech: una startup argentina aplica la IA para generar ahorros en el sistema de salud",
+        "Healthtech: an Argentine startup applies AI to generate savings in the health system",
+      ),
+      description: tr(
+        locale,
+        "El Cronista cuenta cómo Zonda, nacida en San Juan, conecta información clínica y operativa para hacer más eficiente la gestión de la salud.",
+        "El Cronista reports how Zonda, founded in San Juan, connects clinical and operational information to make health management more efficient.",
+      ),
+      href: "https://www.cronista.com/infotechnology/entreprenerds/healthtech-una-startup-argentina-aplica-la-ia-para-generar-ahorros-en-el-sistema-de-salud/",
+    },
+    {
+      outlet: "La Ribera Web",
+      date: tr(locale, "25 de enero de 2026", "January 25, 2026"),
+      isoDate: "2026-01-25",
+      title: tr(
+        locale,
+        "Una startup argentina aplica la IA para generar ahorros en el sistema de salud",
+        "An Argentine startup applies AI to generate savings in the health system",
+      ),
+      description: tr(
+        locale,
+        "Una mirada sobre la historia de Zonda y su misión de llevar infraestructura de datos de salud a toda Latinoamérica.",
+        "A look at Zonda's story and its mission to bring health data infrastructure to all of Latin America.",
+      ),
+      href: "https://www.lariberaweb.com/una-startup-argentina-aplica-la-ia-para-generar-ahorros-en-el-sistema-de-salud/",
+    },
+  ];
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const title = tr(locale, "Zonda en las noticias");
+  const description = pageDescription(locale);
+
+  return {
+    title,
     description,
-    url: "/news",
-  },
-};
+    alternates: { canonical: "/news" },
+    openGraph: {
+      title: `${title} | Zonda Health`,
+      description,
+      url: "/news",
+      locale: locale === "en" ? "en_US" : "es_AR",
+    },
+  };
+}
 
-const articles = [
-  {
-    outlet: "El Cronista",
-    date: "22 de enero de 2026",
-    isoDate: "2026-01-22",
-    title:
-      "Healthtech: una startup argentina aplica la IA para generar ahorros en el sistema de salud",
-    description:
-      "El Cronista cuenta cómo Zonda, nacida en San Juan, conecta información clínica y operativa para hacer más eficiente la gestión de la salud.",
-    href: "https://www.cronista.com/infotechnology/entreprenerds/healthtech-una-startup-argentina-aplica-la-ia-para-generar-ahorros-en-el-sistema-de-salud/",
-  },
-  {
-    outlet: "La Ribera Web",
-    date: "25 de enero de 2026",
-    isoDate: "2026-01-25",
-    title:
-      "Una startup argentina aplica la IA para generar ahorros en el sistema de salud",
-    description:
-      "Una mirada sobre la historia de Zonda y su misión de llevar infraestructura de datos de salud a toda Latinoamérica.",
-    href: "https://www.lariberaweb.com/una-startup-argentina-aplica-la-ia-para-generar-ahorros-en-el-sistema-de-salud/",
-  },
-];
+export default async function NewsPage() {
+  const locale = await getLocale();
+  const description = pageDescription(locale);
 
-export default function NewsPage() {
   return (
-    <main lang="es" className="min-h-screen bg-background text-foreground">
+    <main lang={locale} className="min-h-screen bg-background text-foreground">
       <UseCaseHero
-        eyebrow="Prensa"
-        title="Zonda en las noticias"
+        eyebrow={tr(locale, "Prensa", "Press")}
+        title={tr(locale, "Zonda en las noticias")}
         copy={description}
-        primary={{ label: "Conocer la plataforma", href: "/solutions" }}
+        primary={{
+          label: tr(locale, "Conocer la plataforma", "Explore the platform"),
+          href: "/solutions",
+        }}
       >
         <ul className="mt-12 grid w-full gap-6 text-left md:grid-cols-2">
-          {articles.map((article) => (
+          {articles(locale).map((article) => (
             <li key={article.href}>
               <a
                 href={article.href}
@@ -69,7 +103,8 @@ export default function NewsPage() {
                   {article.description}
                 </p>
                 <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold">
-                  Leer la nota en {article.outlet}
+                  {tr(locale, "Leer la nota en", "Read the article in")}{" "}
+                  {article.outlet}
                   <ArrowUpRight
                     aria-hidden="true"
                     className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"

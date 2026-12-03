@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import {
   createContext,
   type ReactNode,
@@ -9,9 +10,9 @@ import {
   useState,
 } from "react";
 
+import { tr } from "@/lib/translate";
 import {
   defaultLocale,
-  englishLocaleEnabled,
   isLocale,
   type Locale,
   localeCookieName,
@@ -58,20 +59,19 @@ export function LanguageProvider({
   children: ReactNode;
   initialLocale?: Locale;
 }) {
+  const router = useRouter();
   const [locale, setLocaleState] = useState<Locale>(initialLocale);
 
   useEffect(() => {
-    if (!englishLocaleEnabled) {
-      document.documentElement.lang = defaultLocale;
-      return;
-    }
-
     const storedLocale = window.localStorage.getItem(localeStorageKey);
 
-    if (isLocale(storedLocale)) {
-      setLocaleState(storedLocale);
-    }
-  }, []);
+    if (!isLocale(storedLocale) || storedLocale === initialLocale) return;
+
+    setLocaleState(storedLocale);
+    document.cookie = `${localeCookieName}=${storedLocale}; path=/; max-age=31536000; samesite=lax`;
+    document.documentElement.lang = storedLocale;
+    router.refresh();
+  }, [initialLocale, router]);
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -84,14 +84,14 @@ export function LanguageProvider({
         readPath(dictionaries[locale], path) as T,
       t: (path: string) => readString(dictionaries[locale], path),
       setLocale: (nextLocale) => {
-        if (!englishLocaleEnabled && nextLocale !== defaultLocale) return;
         setLocaleState(nextLocale);
         window.localStorage.setItem(localeStorageKey, nextLocale);
         document.cookie = `${localeCookieName}=${nextLocale}; path=/; max-age=31536000; samesite=lax`;
         document.documentElement.lang = nextLocale;
+        router.refresh();
       },
     }),
-    [locale]
+    [locale, router]
   );
 
   return (
@@ -109,4 +109,9 @@ export function useLanguage() {
   }
 
   return context;
+}
+
+export function useTx() {
+  const { locale } = useLanguage();
+  return (es: string, en?: string) => tr(locale, es, en);
 }

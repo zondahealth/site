@@ -6,11 +6,11 @@ import { useEffect, useRef, useState } from "react";
 
 import { Logo } from "@/components/layout/Logo";
 import { SolutionsBox } from "@/components/layout/SolutionsBox";
-import { useLanguage } from "@/components/LanguageProvider";
+import { useLanguage, useTx } from "@/components/LanguageProvider";
 import { Button } from "@/components/ui/button/button";
 import { Pending } from "@/components/ui/pending/Pending";
 import { cn } from "@/components/ui/utils";
-import { englishLocaleEnabled, supportedLocales } from "@/lib/locale";
+import { supportedLocales } from "@/lib/locale";
 import {
   DEVELOPERS_URL,
   LOGIN_URL,
@@ -45,6 +45,8 @@ function MobileSolutionLink({
   item: NavLink;
   onNavigate: () => void;
 }) {
+  const tx = useTx();
+
   if (isLiveRoute(item.href)) {
     return (
       <li>
@@ -53,7 +55,7 @@ function MobileSolutionLink({
           onClick={onNavigate}
           className="flex rounded-xl px-3 py-2.5 text-sm font-medium text-foreground/80 outline-none hover:bg-muted/70 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
         >
-          {item.title}
+          {tx(item.title)}
         </Link>
       </li>
     );
@@ -61,9 +63,9 @@ function MobileSolutionLink({
 
   return (
     <li className="flex flex-wrap items-center gap-2 px-3 py-2.5 text-sm font-medium text-foreground/50">
-      {item.title}
+      {tx(item.title)}
       <span className="text-[10px]">
-        <Pending>Próximamente</Pending>
+        <Pending>{tx("Próximamente")}</Pending>
       </span>
     </li>
   );
@@ -78,6 +80,7 @@ function ResourceLink({
   item: NavLink;
   onNavigate: () => void;
 }) {
+  const tx = useTx();
   const Icon = item.icon;
   const live = isLiveRoute(item.href);
 
@@ -110,11 +113,11 @@ function ResourceLink({
             live ? "text-[#1a2a3d]" : "text-[#1a2a3d]/60"
           }`}
         >
-          {item.title}
+          {tx(item.title)}
         </span>
         {live ? null : (
           <span className="text-[10px] leading-none">
-            <Pending>Próximamente</Pending>
+            <Pending>{tx("Próximamente")}</Pending>
           </span>
         )}
       </span>
@@ -150,6 +153,7 @@ export function Navbar() {
     solutionTabs[0]?.id ?? null,
   );
   const { locale, setLocale } = useLanguage();
+  const tx = useTx();
   const [resourcesLeft, setResourcesLeft] = useState(0);
   const navigationRef = useRef<HTMLDivElement>(null);
   const solutionsButtonRef = useRef<HTMLButtonElement>(null);
@@ -247,13 +251,13 @@ export function Navbar() {
         className="pointer-events-auto relative w-full max-w-7xl"
       >
         <nav
-          aria-label="Navegación principal"
+          aria-label={tx("Navegación principal")}
           className="flex w-full items-center justify-between gap-2 rounded-full border border-white/55 bg-white/65 px-2.5 py-2 shadow-[0_8px_30px_rgba(21,27,43,0.09)] backdrop-blur-xl sm:gap-4 sm:px-4"
         >
           <div className="flex min-w-0 items-center gap-2 sm:gap-5">
             <Link
               href="/"
-              aria-label="Ir al inicio"
+              aria-label={tx("Ir al inicio")}
               onClick={closeMenus}
               className="shrink-0 rounded-full py-0.5 pr-0.5 outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
@@ -277,7 +281,7 @@ export function Navbar() {
                     solutionsOpen ? "bg-white/45 text-foreground" : ""
                   }`}
                 >
-                  Soluciones
+                  {tx("Soluciones")}
                   <ChevronDown
                     aria-hidden="true"
                     className={`size-3.5 opacity-60 transition-transform duration-200 ${
@@ -296,7 +300,7 @@ export function Navbar() {
                   onClick={closeMenus}
                   className={navigationItemClassName}
                 >
-                  Desarrolladores
+                  {tx("Desarrolladores")}
                 </a>
               </li>
 
@@ -311,7 +315,7 @@ export function Navbar() {
                     resourcesOpen ? "bg-white/45 text-foreground" : ""
                   }`}
                 >
-                  Recursos
+                  {tx("Recursos")}
                   <ChevronDown
                     aria-hidden="true"
                     className={`size-3.5 opacity-60 transition-transform duration-200 ${
@@ -329,7 +333,7 @@ export function Navbar() {
                     onClick={closeMenus}
                     className={navigationItemClassName}
                   >
-                    Precios
+                    {tx("Precios")}
                   </Link>
                 </li>
               ) : null}
@@ -337,9 +341,8 @@ export function Navbar() {
           </div>
 
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-            {englishLocaleEnabled ? (
-              <div
-                aria-label="Seleccionar idioma"
+            <div
+                aria-label={tx("Seleccionar idioma")}
                 className="flex items-center text-[10px] font-semibold uppercase sm:text-xs"
               >
                 {supportedLocales.map((option, index) => (
@@ -363,8 +366,7 @@ export function Navbar() {
                     ) : null}
                   </span>
                 ))}
-              </div>
-            ) : null}
+            </div>
 
             <a
               href={LOGIN_URL}
@@ -372,7 +374,7 @@ export function Navbar() {
               rel="noopener noreferrer"
               className={cn(navigationItemClassName, "hidden md:inline-flex")}
             >
-              Iniciar sesión
+              {tx("Iniciar sesión")}
             </a>
 
             <Button
@@ -382,7 +384,7 @@ export function Navbar() {
               className="hidden sm:inline-flex"
             >
               <Link href="/contact" onClick={closeMenus}>
-                Contactar
+                {tx("Contactar")}
               </Link>
             </Button>
 
@@ -391,7 +393,7 @@ export function Navbar() {
               type="button"
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"
-              aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
+              aria-label={mobileOpen ? tx("Cerrar menú") : tx("Abrir menú")}
               onClick={() => {
                 setMobileOpen((open) => !open);
                 setSolutionsOpen(false);
@@ -445,7 +447,7 @@ export function Navbar() {
                   onClick={toggleSolutions}
                   className="flex w-full items-center justify-between rounded-xl px-3 py-3 text-left text-sm font-semibold text-foreground outline-none hover:bg-muted/70 focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  Soluciones
+                  {tx("Soluciones")}
                   <ChevronDown
                     aria-hidden="true"
                     className={`size-4 opacity-60 transition-transform duration-200 ${
@@ -471,7 +473,7 @@ export function Navbar() {
                             }
                             className="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-medium text-foreground/80 outline-none hover:bg-muted/70 focus-visible:ring-2 focus-visible:ring-ring"
                           >
-                            {tab.label}
+                            {tx(tab.label)}
                             <ChevronDown
                               aria-hidden="true"
                               className={`size-3.5 opacity-60 transition-transform duration-200 ${
@@ -498,7 +500,7 @@ export function Navbar() {
                                 tab.groups.map((group) => (
                                   <div key={group.title}>
                                     <p className="px-3 pt-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                                      {group.title}
+                                      {tx(group.title)}
                                     </p>
                                     <ul>
                                       {group.items.map((item) => (
@@ -529,7 +531,7 @@ export function Navbar() {
                   onClick={closeMenus}
                   className="flex rounded-xl px-3 py-3 text-sm font-semibold text-foreground outline-none hover:bg-muted/70 focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  Desarrolladores
+                  {tx("Desarrolladores")}
                 </a>
               </li>
 
@@ -540,7 +542,7 @@ export function Navbar() {
                   onClick={toggleResources}
                   className="flex w-full items-center justify-between rounded-xl px-3 py-3 text-left text-sm font-semibold text-foreground outline-none hover:bg-muted/70 focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  Recursos
+                  {tx("Recursos")}
                   <ChevronDown
                     aria-hidden="true"
                     className={`size-4 opacity-60 transition-transform duration-200 ${
@@ -569,7 +571,7 @@ export function Navbar() {
                     onClick={closeMenus}
                     className="flex rounded-xl px-3 py-3 text-sm font-semibold text-foreground outline-none hover:bg-muted/70 focus-visible:ring-2 focus-visible:ring-ring"
                   >
-                    Precios
+                    {tx("Precios")}
                   </Link>
                 </li>
               ) : null}
@@ -582,7 +584,7 @@ export function Navbar() {
                   onClick={closeMenus}
                   className="flex rounded-xl px-3 py-3 text-sm font-semibold text-foreground outline-none hover:bg-muted/70 focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  Iniciar sesión
+                  {tx("Iniciar sesión")}
                 </a>
               </li>
             </ul>
@@ -590,7 +592,7 @@ export function Navbar() {
             <div className="border-t border-border/70 p-2 sm:hidden">
               <Button asChild variant="black" size="sm" className="w-full">
                 <Link href="/contact" onClick={closeMenus}>
-                  Contactar
+                  {tx("Contactar")}
                 </Link>
               </Button>
             </div>

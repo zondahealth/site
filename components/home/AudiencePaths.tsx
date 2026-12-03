@@ -4,50 +4,93 @@ import { useRef } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
+import { useTx } from "@/components/LanguageProvider";
+
 const audiences = [
   {
     title: "Financiadores",
-    tasks: ["Validar cobertura en tiempo real", "Auditar prestaciones antes de pagar", "Detectar consumos anómalos"],
+    titleEn: "Payers",
+    tasks: [
+      ["Validar cobertura en tiempo real", "Validate coverage in real time"],
+      ["Auditar prestaciones antes de pagar", "Audit services before payment"],
+      ["Detectar consumos anómalos", "Detect unusual utilization"],
+    ],
     href: "/industries/payers",
   },
   {
     title: "Hospitales y clínicas",
-    tasks: ["Confirmar elegibilidad en la admisión", "Reducir débitos y rechazos", "Seguir cada caso hasta el cobro"],
+    titleEn: "Hospitals and clinics",
+    tasks: [
+      ["Confirmar elegibilidad en la admisión", "Confirm eligibility at admission"],
+      ["Reducir débitos y rechazos", "Reduce debits and denials"],
+      ["Seguir cada caso hasta el cobro", "Follow each case through to payment"],
+    ],
     href: "/industries/hospitals",
   },
   {
     title: "Atención primaria",
-    tasks: ["Organizar la población a cargo", "Anticipar necesidades de atención", "Reducir tareas administrativas"],
+    titleEn: "Primary care",
+    tasks: [
+      ["Organizar la población a cargo", "Organize the population in your care"],
+      ["Anticipar necesidades de atención", "Anticipate care needs"],
+      ["Reducir tareas administrativas", "Reduce administrative work"],
+    ],
     href: "/industries/primary-care",
   },
   {
     title: "Laboratorios",
-    tasks: ["Conectar órdenes y resultados", "Validar cobertura antes de atender", "Integrar la información clínica"],
+    titleEn: "Laboratories",
+    tasks: [
+      ["Conectar órdenes y resultados", "Connect orders and results"],
+      ["Validar cobertura antes de atender", "Validate coverage before the visit"],
+      ["Integrar la información clínica", "Integrate clinical information"],
+    ],
     href: "/industries/laboratories",
   },
   {
     title: "Farmacias",
-    tasks: ["Validar recetas y coberturas", "Reducir rechazos en mostrador", "Tener trazabilidad de cada dispensa"],
+    titleEn: "Pharmacies",
+    tasks: [
+      ["Validar recetas y coberturas", "Validate prescriptions and coverage"],
+      ["Reducir rechazos en mostrador", "Reduce denials at the counter"],
+      ["Tener trazabilidad de cada dispensa", "Trace every dispense"],
+    ],
     href: "/industries/pharmacies",
   },
   {
     title: "Asociaciones médicas",
-    tasks: ["Centralizar la gestión de prestaciones", "Ordenar la relación con financiadores", "Dar herramientas a los profesionales"],
+    titleEn: "Medical associations",
+    tasks: [
+      ["Centralizar la gestión de prestaciones", "Centralize service management"],
+      ["Ordenar la relación con financiadores", "Bring order to payer relationships"],
+      ["Dar herramientas a los profesionales", "Give professionals the tools they need"],
+    ],
     href: "/industries/medical-associations",
   },
   {
     title: "Atención domiciliaria",
-    tasks: ["Coordinar equipos en territorio", "Registrar cada prestación", "Detectar desvíos en la operación"],
+    titleEn: "Home health",
+    tasks: [
+      ["Coordinar equipos en territorio", "Coordinate teams in the field"],
+      ["Registrar cada prestación", "Record every service"],
+      ["Detectar desvíos en la operación", "Detect operational deviations"],
+    ],
     href: "/industries/home-health",
   },
   {
     title: "Sector público",
-    tasks: ["Construir un padrón único", "Seguir programas por población", "Conectar datos entre jurisdicciones"],
+    titleEn: "Public sector",
+    tasks: [
+      ["Construir un padrón único", "Build a single registry"],
+      ["Seguir programas por población", "Track programs by population"],
+      ["Conectar datos entre jurisdicciones", "Connect data across jurisdictions"],
+    ],
     href: "/industries/government-public-sector",
   },
 ] as const;
 
 export function AudiencePaths() {
+  const tx = useTx();
   const trackRef = useRef<HTMLUListElement>(null);
 
   function scroll(direction: "previous" | "next") {
@@ -64,7 +107,7 @@ export function AudiencePaths() {
       <div className="mx-auto max-w-7xl">
         <header className="flex items-end justify-between gap-6">
           <h2 id="audience-title" className="font-display text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-            Para quién es Zonda
+            {tx("Para quién es Zonda", "Who Zonda is for")}
           </h2>
           <div className="hidden items-center gap-3 sm:flex">
             <CarouselButton direction="previous" onClick={() => scroll("previous")} />
@@ -73,20 +116,23 @@ export function AudiencePaths() {
         </header>
         <ul
           ref={trackRef}
-          aria-label="Sectores para los que está pensada Zonda"
+          aria-label={tx(
+            "Sectores para los que está pensada Zonda",
+            "Sectors Zonda is built for",
+          )}
           className="mt-12 -mr-6 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-3 pr-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mr-0 sm:gap-6 sm:pr-0"
         >
-          {audiences.map(({ title, tasks, href }) => (
+          {audiences.map(({ title, titleEn, tasks, href }) => (
             <li key={title} className="w-[82vw] shrink-0 snap-start sm:w-[22rem] lg:w-[calc((100%-3rem)/3)]">
               <Link href={href} className="group flex h-full min-h-80 flex-col rounded-2xl bg-foreground/[0.04] p-6 outline-none transition-colors hover:bg-foreground/[0.07] focus-visible:ring-2 focus-visible:ring-ring sm:p-8">
-                <h3 className="font-display text-2xl font-semibold tracking-tight text-foreground">{title}</h3>
+                <h3 className="font-display text-2xl font-semibold tracking-tight text-foreground">{tx(title, titleEn)}</h3>
                 <ul className="mt-6 space-y-3">
-                  {tasks.map((task) => (
-                    <li key={task} className="text-sm leading-relaxed text-muted-foreground">{task}</li>
+                  {tasks.map(([task, taskEn]) => (
+                    <li key={task} className="text-sm leading-relaxed text-muted-foreground">{tx(task, taskEn)}</li>
                   ))}
                 </ul>
                 <span className="mt-auto inline-flex items-center gap-2 pt-8 text-sm font-semibold text-[#164a7c]">
-                  Ver soluciones
+                  {tx("Ver soluciones", "See solutions")}
                   <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-1" />
                 </span>
               </Link>
@@ -103,13 +149,18 @@ export function AudiencePaths() {
 }
 
 function CarouselButton({ direction, onClick }: { direction: "previous" | "next"; onClick: () => void }) {
+  const tx = useTx();
   const isNext = direction === "next";
   const Icon = isNext ? ArrowRight : ArrowLeft;
   return (
     <button
       type="button"
       onClick={onClick}
-      aria-label={isNext ? "Ver siguientes sectores" : "Ver sectores anteriores"}
+      aria-label={
+        isNext
+          ? tx("Ver siguientes sectores", "See next sectors")
+          : tx("Ver sectores anteriores", "See previous sectors")
+      }
       className="grid size-10 place-items-center rounded-full border border-foreground/15 text-foreground transition-colors hover:bg-foreground hover:text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       <Icon aria-hidden="true" className="size-4" />

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { HeroNetworkLayer } from "@/components/home/HeroNetworkLayer";
 import { Logo } from "@/components/layout/Logo";
+import { useLanguage, useTx } from "@/components/LanguageProvider";
 import { Button } from "@/components/ui/button/button";
 
 const IMAGE_SPOT_RADIUS = 420;
@@ -29,6 +30,8 @@ function hideHeroVeil() {
 }
 
 export function Hero() {
+  const tx = useTx();
+  const { locale } = useLanguage();
   const revealRef = useRef<HTMLImageElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const [ready, setReady] = useState(false);
@@ -146,17 +149,31 @@ export function Hero() {
                 className="mb-4 h-8 w-auto sm:h-9 lg:mb-6 lg:h-10 xl:h-11"
               />
               <h1 className="font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-6xl xl:text-[4rem] xl:leading-[1.05]">
-                La infraestructura de
-                <br /> datos de salud <br />
-                para <span className="text-accent">Latinoamérica</span>
+                {locale === "en" ? (
+                  <>
+                    The health data
+                    <br /> infrastructure <br />
+                    for{" "}
+                    <span className="text-accent">Latin America</span>
+                  </>
+                ) : (
+                  <>
+                    La infraestructura de
+                    <br /> datos de salud <br />
+                    para{" "}
+                    <span className="text-accent">Latinoamérica</span>
+                  </>
+                )}
               </h1>
               <p className="mt-4 max-w-md text-base leading-relaxed font-medium text-white sm:text-lg lg:mt-6 lg:max-w-lg lg:text-xl xl:max-w-lg">
-                Conectate con Zonda para desarrollar una capa de inteligencia de
-                salud unificada, sin reemplazar lo que ya existe.
+                {tx(
+                  "Conectate con Zonda para desarrollar una capa de inteligencia de salud unificada, sin reemplazar lo que ya existe.",
+                  "Connect with Zonda to build one health intelligence layer, without replacing what already exists.",
+                )}
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-3 md:justify-start lg:mt-10">
                 <Button variant="black" asChild>
-                  <Link href="/contact">Contactar</Link>
+                  <Link href="/contact">{tx("Contactar", "Contact us")}</Link>
                 </Button>
               </div>
             </div>

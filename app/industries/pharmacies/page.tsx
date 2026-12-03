@@ -10,154 +10,299 @@ import {
 } from "@/components/use-cases/UseCasePrimitives";
 import { IndustryProducts } from "@/components/industries/IndustryProducts";
 import { CtaBanner } from "@/components/ui/cta-banner/CtaBanner";
+import { getLocale, type Locale } from "@/lib/i18n";
+import { tr } from "@/lib/translate";
 
-const title = "Farmacias";
-const description =
-  "Conectá identidad, cobertura, tratamientos y dispensas para que cada retiro tenga el contexto que necesita.";
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const title = tr(locale, "Farmacias", "Pharmacies");
+  const description = tr(
+    locale,
+    "Conectá identidad, cobertura, tratamientos y dispensas para que cada retiro tenga el contexto que necesita.",
+    "Connect identity, coverage, treatments, and dispensings so every pickup has the context it needs.",
+  );
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/industries/pharmacies" },
-  openGraph: {
-    title: `${title} | Zonda`,
+  return {
+    title,
     description,
-    url: "/industries/pharmacies",
-  },
-  robots: { index: false },
-};
+    alternates: { canonical: "/industries/pharmacies" },
+    openGraph: {
+      title: `${title} | Zonda`,
+      description,
+      url: "/industries/pharmacies",
+      locale: locale === "en" ? "en_US" : "es_AR",
+    },
+    robots: { index: false },
+  };
+}
 
 const benefitImageSizes =
   "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw";
 
-const benefits = [
-  {
-    title: "Cada paciente, identificado",
-    copy: "Una identidad y cobertura consistentes entre sucursales, profesionales y financiadores.",
-    href: "/use-cases/identity",
-    cta: "Ver identidad",
-    media: (
-      <Image
-        src="/assets/industries/pharmacies/benefit-1.png"
-        alt="Paciente con identidad, cobertura e historial de dispensas unificados."
-        fill
-        className="object-cover"
-        sizes={benefitImageSizes}
-      />
-    ),
-  },
-  {
-    title: "Tratamientos con continuidad",
-    copy: "El historial de tratamientos y dispensas permite detectar cuándo una persona necesita seguimiento.",
-    href: "/use-cases/automation",
-    cta: "Ver automatización",
-    media: (
-      <Image
-        src="/assets/industries/pharmacies/benefit-2.png"
-        alt="Tratamiento crónico con historial de dispensas y próximo seguimiento."
-        fill
-        className="object-cover"
-        sizes={benefitImageSizes}
-      />
-    ),
-  },
-  {
-    title: "Coberturas sin vueltas",
-    copy: "La información del financiador acompaña el proceso antes de dispensar.",
-    href: "/use-cases/multi-payer-care",
-    cta: "Ver atención multi-financiador",
-    media: (
-      <Image
-        src="/assets/industries/pharmacies/benefit-3.png"
-        alt="Validación de cobertura y condiciones de dispensa en una farmacia."
-        fill
-        className="object-cover"
-        sizes={benefitImageSizes}
-      />
-    ),
-  },
-];
+function benefits(locale: Locale) {
+  return [
+    {
+      title: tr(locale, "Cada paciente, identificado", "Every patient, identified"),
+      copy: tr(
+        locale,
+        "Una identidad y cobertura consistentes entre sucursales, profesionales y financiadores.",
+        "A consistent identity and coverage across branches, professionals, and payers.",
+      ),
+      href: "/use-cases/identity",
+      cta: tr(locale, "Ver identidad", "See identity"),
+      media: (
+        <Image
+          src="/assets/industries/pharmacies/benefit-1.png"
+          alt={tr(
+            locale,
+            "Paciente con identidad, cobertura e historial de dispensas unificados.",
+            "Patient with unified identity, coverage, and dispensing history.",
+          )}
+          fill
+          className="object-cover"
+          sizes={benefitImageSizes}
+        />
+      ),
+    },
+    {
+      title: tr(
+        locale,
+        "Tratamientos con continuidad",
+        "Treatments with continuity",
+      ),
+      copy: tr(
+        locale,
+        "El historial de tratamientos y dispensas permite detectar cuándo una persona necesita seguimiento.",
+        "The history of treatments and dispensings shows when a person needs follow-up.",
+      ),
+      href: "/use-cases/automation",
+      cta: tr(locale, "Ver automatización", "See automation"),
+      media: (
+        <Image
+          src="/assets/industries/pharmacies/benefit-2.png"
+          alt={tr(
+            locale,
+            "Tratamiento crónico con historial de dispensas y próximo seguimiento.",
+            "Chronic treatment with dispensing history and the next follow-up.",
+          )}
+          fill
+          className="object-cover"
+          sizes={benefitImageSizes}
+        />
+      ),
+    },
+    {
+      title: tr(locale, "Coberturas sin vueltas", "Coverage without the runaround"),
+      copy: tr(
+        locale,
+        "La información del financiador acompaña el proceso antes de dispensar.",
+        "Payer information stays with the process before you dispense.",
+      ),
+      href: "/use-cases/multi-payer-care",
+      cta: tr(locale, "Ver atención multi-financiador", "See multi-payer care"),
+      media: (
+        <Image
+          src="/assets/industries/pharmacies/benefit-3.png"
+          alt={tr(
+            locale,
+            "Validación de cobertura y condiciones de dispensa en una farmacia.",
+            "Coverage validation and dispensing conditions in a pharmacy.",
+          )}
+          fill
+          className="object-cover"
+          sizes={benefitImageSizes}
+        />
+      ),
+    },
+  ];
+}
 
-const features = [
-  {
-    title: "Cada retiro empieza con el contexto del paciente",
-    copy: "La farmacia puede reconocer a la persona, entender su cobertura y consultar su historial sin volver a pedir o reconstruir los mismos datos.",
-    details: [
-      [
-        "Una identidad entre sucursales",
-        "El mismo paciente conserva su información aunque se atienda en distintos puntos de la red.",
+function features(locale: Locale) {
+  return [
+    {
+      title: tr(
+        locale,
+        "Cada retiro empieza con el contexto del paciente",
+        "Every pickup starts with the patient's context",
+      ),
+      copy: tr(
+        locale,
+        "La farmacia puede reconocer a la persona, entender su cobertura y consultar su historial sin volver a pedir o reconstruir los mismos datos.",
+        "The pharmacy can recognize the person, understand their coverage, and check their history without asking for or rebuilding the same data.",
+      ),
+      details: [
+        [
+          tr(
+            locale,
+            "Una identidad entre sucursales",
+            "One identity across branches",
+          ),
+          tr(
+            locale,
+            "El mismo paciente conserva su información aunque se atienda en distintos puntos de la red.",
+            "The same patient keeps their information even when they are served at different points in the network.",
+          ),
+        ],
+        [
+          tr(locale, "Cobertura visible", "Coverage in view"),
+          tr(
+            locale,
+            "Plan y condiciones del financiador disponibles dentro del proceso de atención.",
+            "The payer's plan and conditions available inside the care process.",
+          ),
+        ],
+        [
+          tr(locale, "Historial que acompaña", "History that stays with them"),
+          tr(
+            locale,
+            "Tratamientos y dispensas anteriores disponibles para orientar la próxima atención.",
+            "Prior treatments and dispensings available to guide the next interaction.",
+          ),
+        ],
       ],
-      [
-        "Cobertura visible",
-        "Plan y condiciones del financiador disponibles dentro del proceso de atención.",
+      label: tr(
+        locale,
+        "Perfil de paciente de farmacia con identidad, cobertura y dispensas anteriores.",
+        "Pharmacy patient profile with identity, coverage, and prior dispensings.",
+      ),
+    },
+    {
+      title: tr(
+        locale,
+        "Los tratamientos no se pierden después de la primera dispensa",
+        "Treatments are not lost after the first dispensing",
+      ),
+      copy: tr(
+        locale,
+        "Cuando el historial está conectado, el equipo puede identificar tratamientos que requieren continuidad y acompañar a cada paciente antes de que se interrumpa el cuidado.",
+        "When the history is connected, the team can identify treatments that need continuity and support each patient before care is interrupted.",
+      ),
+      details: [
+        [
+          tr(locale, "Seguimiento de tratamientos", "Treatment follow-up"),
+          tr(
+            locale,
+            "Una lectura de las dispensas y los tratamientos que necesitan una próxima acción.",
+            "A view of the dispensings and treatments that need a next action.",
+          ),
+        ],
+        [
+          tr(locale, "Señales para el equipo", "Signals for the team"),
+          tr(
+            locale,
+            "Alertas para revisar casos con información pendiente o continuidad en riesgo.",
+            "Alerts to review cases with missing information or continuity at risk.",
+          ),
+        ],
+        [
+          tr(locale, "Información para el paciente", "Information for the patient"),
+          tr(
+            locale,
+            "La farmacia puede organizar recordatorios y comunicaciones según el proceso de cada persona.",
+            "The pharmacy can organize reminders and messages according to each person's process.",
+          ),
+        ],
       ],
-      [
-        "Historial que acompaña",
-        "Tratamientos y dispensas anteriores disponibles para orientar la próxima atención.",
+      label: tr(
+        locale,
+        "Panel de seguimiento de tratamientos con dispensas, alertas y próximos pasos.",
+        "Treatment follow-up panel with dispensings, alerts, and next steps.",
+      ),
+    },
+    {
+      title: tr(
+        locale,
+        "La dispensa conserva el registro de lo que ocurrió",
+        "The dispensing keeps a record of what happened",
+      ),
+      copy: tr(
+        locale,
+        "Cada operación puede mantener vinculados paciente, cobertura, medicamento, profesional y evento de origen para que la información siga siendo útil después del mostrador.",
+        "Each transaction can keep the patient, coverage, medication, professional, and originating event linked so the information stays useful after the counter.",
+      ),
+      details: [
+        [
+          tr(
+            locale,
+            "Validación antes de dispensar",
+            "Validation before dispensing",
+          ),
+          tr(
+            locale,
+            "La cobertura y las condiciones necesarias se revisan con contexto.",
+            "Coverage and the required conditions are reviewed with context.",
+          ),
+        ],
+        [
+          tr(
+            locale,
+            "Trazabilidad de la operación",
+            "Traceability of the transaction",
+          ),
+          tr(
+            locale,
+            "Cada dispensa queda conectada con el paciente, el tratamiento y la respuesta del financiador.",
+            "Every dispensing stays connected to the patient, the treatment, and the payer's response.",
+          ),
+        ],
+        [
+          tr(locale, "Datos para decidir", "Data to decide"),
+          tr(
+            locale,
+            "La actividad puede analizarse por sucursal, financiador, período o población atendida.",
+            "Activity can be analyzed by branch, payer, period, or population served.",
+          ),
+        ],
       ],
-    ],
-    label:
-      "Perfil de paciente de farmacia con identidad, cobertura y dispensas anteriores.",
-  },
-  {
-    title: "Los tratamientos no se pierden después de la primera dispensa",
-    copy: "Cuando el historial está conectado, el equipo puede identificar tratamientos que requieren continuidad y acompañar a cada paciente antes de que se interrumpa el cuidado.",
-    details: [
-      [
-        "Seguimiento de tratamientos",
-        "Una lectura de las dispensas y los tratamientos que necesitan una próxima acción.",
-      ],
-      [
-        "Señales para el equipo",
-        "Alertas para revisar casos con información pendiente o continuidad en riesgo.",
-      ],
-      [
-        "Información para el paciente",
-        "La farmacia puede organizar recordatorios y comunicaciones según el proceso de cada persona.",
-      ],
-    ],
-    label:
-      "Panel de seguimiento de tratamientos con dispensas, alertas y próximos pasos.",
-  },
-  {
-    title: "La dispensa conserva el registro de lo que ocurrió",
-    copy: "Cada operación puede mantener vinculados paciente, cobertura, medicamento, profesional y evento de origen para que la información siga siendo útil después del mostrador.",
-    details: [
-      [
-        "Validación antes de dispensar",
-        "La cobertura y las condiciones necesarias se revisan con contexto.",
-      ],
-      [
-        "Trazabilidad de la operación",
-        "Cada dispensa queda conectada con el paciente, el tratamiento y la respuesta del financiador.",
-      ],
-      [
-        "Datos para decidir",
-        "La actividad puede analizarse por sucursal, financiador, período o población atendida.",
-      ],
-    ],
-    label:
-      "Dispensa de farmacia conectada a paciente, medicamento, cobertura y trazabilidad de la operación.",
-  },
-];
+      label: tr(
+        locale,
+        "Dispensa de farmacia conectada a paciente, medicamento, cobertura y trazabilidad de la operación.",
+        "Pharmacy dispensing connected to patient, medication, coverage, and transaction traceability.",
+      ),
+    },
+  ];
+}
 
-const faqItems = [
-  {
-    question: "¿Tengo que cambiar mi sistema de farmacia?",
-    answer:
-      "No necesariamente. Zonda puede complementar los sistemas actuales y conectar la información que hoy está repartida entre atención, cobertura y operación.",
-  },
-  {
-    question: "¿Cómo se valida una cobertura?",
-    answer:
-      "La información del financiador puede estar disponible dentro del flujo de atención para que el equipo conozca las condiciones antes de dispensar.",
-  },
-  {
-    question: "¿Qué información queda registrada?",
-    answer:
-      "La dispensa puede conservar su vínculo con el paciente, tratamiento, cobertura y los eventos que explican la operación.",
-  },
-];
+function faqItems(locale: Locale) {
+  return [
+    {
+      question: tr(
+        locale,
+        "¿Tengo que cambiar mi sistema de farmacia?",
+        "Do I have to change my pharmacy system?",
+      ),
+      answer: tr(
+        locale,
+        "No necesariamente. Zonda puede complementar los sistemas actuales y conectar la información que hoy está repartida entre atención, cobertura y operación.",
+        "Not necessarily. Zonda can complement current systems and connect the information that today is split across care, coverage, and operations.",
+      ),
+    },
+    {
+      question: tr(
+        locale,
+        "¿Cómo se valida una cobertura?",
+        "How is coverage validated?",
+      ),
+      answer: tr(
+        locale,
+        "La información del financiador puede estar disponible dentro del flujo de atención para que el equipo conozca las condiciones antes de dispensar.",
+        "Payer information can be available inside the care flow so the team knows the conditions before dispensing.",
+      ),
+    },
+    {
+      question: tr(
+        locale,
+        "¿Qué información queda registrada?",
+        "What information is recorded?",
+      ),
+      answer: tr(
+        locale,
+        "La dispensa puede conservar su vínculo con el paciente, tratamiento, cobertura y los eventos que explican la operación.",
+        "The dispensing can keep its link to the patient, treatment, coverage, and the events that explain the transaction.",
+      ),
+    },
+  ];
+}
 
 function Details({ items }: { items: string[][] }) {
   return (
@@ -174,20 +319,35 @@ function Details({ items }: { items: string[][] }) {
   );
 }
 
-export default function PharmaciesPage() {
+export default async function PharmaciesPage() {
+  const locale = await getLocale();
+  const description = tr(
+    locale,
+    "Conectá identidad, cobertura, tratamientos y dispensas para que cada retiro tenga el contexto que necesita.",
+    "Connect identity, coverage, treatments, and dispensings so every pickup has the context it needs.",
+  );
+
   return (
-    <main lang="es" className="overflow-hidden bg-background text-foreground">
+    <main lang={locale} className="overflow-hidden bg-background text-foreground">
       <UseCaseHero
-        eyebrow="Farmacias"
-        title="Cada dispensa, con el contexto que necesita"
+        eyebrow={tr(locale, "Farmacias", "Pharmacies")}
+        title={tr(
+          locale,
+          "Cada dispensa, con el contexto que necesita",
+          "Every dispensing, with the context it needs",
+        )}
         copy={description}
-        primary={{ label: "Hablemos", href: "/contact" }}
+        primary={{ label: tr(locale, "Hablemos", "Let's talk"), href: "/contact" }}
         mediaClassName="overflow-visible"
         media={
           <div className="relative h-[340px] w-full sm:h-[440px] lg:h-full">
             <Image
               src="/assets/industries/pharmacies/hero.png"
-              alt="Higía tomando un frasco del botiquín, con la serpiente de la medicina"
+              alt={tr(
+                locale,
+                "Higía tomando un frasco del botiquín, con la serpiente de la medicina",
+                "Hygieia taking a bottle from the medicine cabinet, with the serpent of medicine",
+              )}
               width={1398}
               height={793}
               priority
@@ -198,11 +358,19 @@ export default function PharmaciesPage() {
         }
       />
       <BenefitStories
-        title="Una farmacia conectada puede acompañar mejor."
-        copy="Zonda une la información que ayuda a atender, validar y seguir cada tratamiento sin sumar pasos innecesarios al mostrador."
-        items={benefits}
+        title={tr(
+          locale,
+          "Una farmacia conectada puede acompañar mejor.",
+          "A connected pharmacy can support patients better.",
+        )}
+        copy={tr(
+          locale,
+          "Zonda une la información que ayuda a atender, validar y seguir cada tratamiento sin sumar pasos innecesarios al mostrador.",
+          "Zonda brings together the information that helps you serve, validate, and follow each treatment without adding unnecessary steps at the counter.",
+        )}
+        items={benefits(locale)}
       />
-      {features.map((feature, index) => (
+      {features(locale).map((feature, index) => (
         <SplitFeature
           key={feature.title}
           title={feature.title}
@@ -218,16 +386,32 @@ export default function PharmaciesPage() {
           <Details items={feature.details} />
         </SplitFeature>
       ))}
-      <FaqList items={faqItems} />
+      <FaqList items={faqItems(locale)} />
       <IndustryProducts
-        title="Cada dispensa, con el contexto del paciente."
-        subtitle="Identidad, coberturas, seguimiento y analítica en el mismo flujo."
+        title={tr(
+          locale,
+          "Cada dispensa, con el contexto del paciente.",
+          "Every dispensing, with the patient's context.",
+        )}
+        subtitle={tr(
+          locale,
+          "Identidad, coberturas, seguimiento y analítica en el mismo flujo.",
+          "Identity, coverage, follow-up, and analytics in the same flow.",
+        )}
         keys={["identity", "multi-payer-care", "automation", "analytics"]}
       />
       <CtaBanner
-        title="Conectá cada dispensa con el cuidado que sigue"
-        subtitle="Identidad, coberturas, tratamientos y operación sobre una misma base de información."
-        buttonText="Hablá con nuestro equipo"
+        title={tr(
+          locale,
+          "Conectá cada dispensa con el cuidado que sigue",
+          "Connect every dispensing with the care that follows",
+        )}
+        subtitle={tr(
+          locale,
+          "Identidad, coberturas, tratamientos y operación sobre una misma base de información.",
+          "Identity, coverage, treatments, and operations on one information foundation.",
+        )}
+        buttonText={tr(locale, "Hablá con nuestro equipo", "Talk to our team")}
       />
     </main>
   );

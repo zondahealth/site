@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 
+import { getLocale } from "@/lib/i18n";
 import { useCaseGroups, type NavLink } from "@/lib/navigation";
+import { tr } from "@/lib/translate";
 import {
   Card,
   CardContent,
@@ -58,7 +60,7 @@ function isIndustryProductKey(value: string): value is IndustryProductKey {
   return (industryProductKeys as readonly string[]).includes(value);
 }
 
-export function IndustryProducts({
+export async function IndustryProducts({
   title,
   subtitle,
   keys,
@@ -67,6 +69,7 @@ export function IndustryProducts({
   subtitle: ReactNode;
   keys: AtMostFour<IndustryProductKey>;
 }) {
+  const locale = await getLocale();
   const selected = keys.map((key) => {
     const product = products.get(key);
     if (!product) {
@@ -94,7 +97,7 @@ export function IndustryProducts({
                   variant="muted"
                   hoverable
                   href={product.href}
-                  aria-label={product.title}
+                  aria-label={tr(locale, product.title)}
                   className="h-full w-full"
                 >
                   {Icon ? (
@@ -105,11 +108,11 @@ export function IndustryProducts({
                     />
                   ) : null}
                   <CardTitle className="mt-5 max-w-none text-lg leading-snug lg:text-xl">
-                    {product.title}
+                    {tr(locale, product.title)}
                   </CardTitle>
                   {product.description ? (
                     <CardContent className="text-sm leading-6 text-muted-foreground">
-                      {product.description}
+                      {tr(locale, product.description)}
                     </CardContent>
                   ) : null}
                   <CardCTA

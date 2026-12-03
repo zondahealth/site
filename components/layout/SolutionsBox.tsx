@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useState, type KeyboardEvent } from "react";
 
+import { useTx } from "@/components/LanguageProvider";
 import { Pending } from "@/components/ui/pending/Pending";
 import {
   industryGroups,
@@ -49,6 +50,7 @@ function SolutionItem({
   item: NavLink;
   onNavigate?: () => void;
 }) {
+  const tx = useTx();
   const Icon = item.icon;
 
   if (!isLiveRoute(item.href)) {
@@ -65,10 +67,10 @@ function SolutionItem({
         </span>
         <span className="flex min-w-0 flex-col items-start gap-1">
           <span className="text-[13px] font-medium leading-snug text-[#1a2a3d]/60">
-            {item.title}
+            {tx(item.title)}
           </span>
           <span className="text-[10px] leading-none">
-            <Pending>Próximamente</Pending>
+            <Pending>{tx("Próximamente")}</Pending>
           </span>
         </span>
       </li>
@@ -94,7 +96,7 @@ function SolutionItem({
           ) : null}
         </span>
         <span className="min-w-0 text-[13px] font-medium leading-snug text-[#1a2a3d]">
-          {item.title}
+          {tx(item.title)}
         </span>
       </Link>
     </li>
@@ -102,6 +104,7 @@ function SolutionItem({
 }
 
 export function SolutionsBox({ onNavigate }: SolutionsBoxProps) {
+  const tx = useTx();
   const [activeId, setActiveId] = useState(tabs[0]?.id ?? "");
   const activeTab = tabs.find((tab) => tab.id === activeId) ?? tabs[0];
 
@@ -138,7 +141,7 @@ export function SolutionsBox({ onNavigate }: SolutionsBoxProps) {
       <div className="flex max-h-[calc(100dvh-6rem)] overflow-hidden rounded-2xl bg-white">
         <div
           role="tablist"
-          aria-label="Tipos de soluciones"
+          aria-label={tx("Tipos de soluciones")}
           aria-orientation="vertical"
           onKeyDown={onTabKeyDown}
           className="flex w-[220px] shrink-0 flex-col gap-1 border-r border-[#eef2f7] bg-[linear-gradient(200deg,#e6fbff_0%,#f3f7ff_55%,#fdf0fa_100%)] p-1.5"
@@ -162,7 +165,7 @@ export function SolutionsBox({ onNavigate }: SolutionsBoxProps) {
                     : "hover:bg-white/70"
                 }`}
               >
-                {tab.label}
+                {tx(tab.label)}
                 {selected ? (
                   <ArrowRight
                     aria-hidden="true"
@@ -196,9 +199,9 @@ export function SolutionsBox({ onNavigate }: SolutionsBoxProps) {
               </ul>
             ) : (
               activeTab.groups.map((group) => (
-                <section key={group.title} aria-label={group.title}>
+                <section key={group.title} aria-label={tx(group.title)}>
                   <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                    {group.title}
+                    {tx(group.title)}
                   </p>
                   <ul className={itemListClassName}>
                     {group.items.map((item) => (
