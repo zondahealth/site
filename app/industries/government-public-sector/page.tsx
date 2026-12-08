@@ -133,7 +133,7 @@ export default async function GovernmentPublicSectorPage() {
         primary={{ label: tr(locale, "Hablemos", "Let's talk"), href: "/contact" }}
         mediaClassName="overflow-visible"
         media={
-          <div className="relative h-[460px] w-full sm:h-[560px] md:h-[720px] lg:h-full">
+          <div className="relative w-full px-4 pb-6 lg:h-full lg:px-0 lg:pb-0">
             <Image
               src="/assets/industries/government-public-sector/rosada.png"
               alt={tr(
@@ -145,7 +145,7 @@ export default async function GovernmentPublicSectorPage() {
               height={972}
               priority
               sizes="(min-width: 1024px) 90vw, 100vw"
-              className="absolute bottom-0 left-1/2 h-auto w-[min(784px,116%)] max-w-none -translate-x-1/2 translate-y-[12%] sm:w-[min(896px,104%)] md:h-[90%] md:w-auto lg:left-[-6rem] lg:h-auto lg:w-[min(992px,65.6vw)] lg:translate-x-0"
+              className="absolute bottom-0 left-1/2 h-auto w-[min(784px,116%)] max-w-none -translate-x-1/2 translate-y-[12%] sm:w-[min(896px,104%)] md:h-[90%] md:w-auto lg:left-[-6rem] lg:h-auto lg:w-[min(992px,65.6vw)] lg:translate-x-0 max-lg:static max-lg:inset-auto max-lg:mx-auto max-lg:block max-lg:h-auto max-lg:w-full max-lg:max-w-full max-lg:translate-none max-lg:object-contain"
             />
           </div>
         }

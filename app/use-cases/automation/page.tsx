@@ -224,7 +224,7 @@ export default async function AutomationPage() {
         primary={{ label: tr(locale, "Hablemos", "Let's talk"), href: "/contact" }}
         mediaClassName="overflow-visible"
         media={
-          <div className="relative h-[440px] w-full sm:h-[520px] lg:h-full">
+          <div className="relative w-full px-4 pb-6 lg:h-full lg:px-0 lg:pb-0">
             <Image
               src="/assets/solutions/automation/hero.png"
               alt={tr(
@@ -236,7 +236,7 @@ export default async function AutomationPage() {
               height={981}
               priority
               sizes="(min-width: 1024px) 70vw, 100vw"
-              className="absolute bottom-0 left-1/2 h-auto w-[115%] max-w-none -translate-x-1/2 translate-y-[4%] sm:w-[122%] lg:w-[882px] lg:-translate-x-[calc(50%-2.25rem)] lg:translate-y-[2%]"
+              className="absolute bottom-0 left-1/2 h-auto w-[115%] max-w-none -translate-x-1/2 translate-y-[4%] sm:w-[122%] lg:w-[882px] lg:-translate-x-[calc(50%-2.25rem)] lg:translate-y-[2%] max-lg:static max-lg:inset-auto max-lg:mx-auto max-lg:block max-lg:h-auto max-lg:w-full max-lg:max-w-full max-lg:translate-none max-lg:object-contain"
             />
           </div>
         }

@@ -334,7 +334,7 @@ export default async function LaboratoriesPage() {
         primary={{ label: tr(locale, "Hablemos", "Let's talk"), href: "/contact" }}
         mediaClassName="overflow-visible"
         media={
-          <div className="relative h-[420px] w-full sm:h-[520px] lg:h-full">
+          <div className="relative w-full px-4 pb-6 lg:h-full lg:px-0 lg:pb-0">
             <Image
               src="/assets/industries/laboratories/higea.png"
               alt={tr(
@@ -346,7 +346,7 @@ export default async function LaboratoriesPage() {
               height={819}
               priority
               sizes="(min-width: 1024px) 720px, 90vw"
-              className="absolute bottom-0 left-1/2 h-auto w-[min(118%,520px)] max-w-none -translate-x-1/2 translate-y-[6%] sm:w-[640px] lg:left-[-3.5rem] lg:w-[780px] lg:translate-x-0 lg:translate-y-[12%]"
+              className="absolute bottom-0 left-1/2 h-auto w-[min(118%,520px)] max-w-none -translate-x-1/2 translate-y-[6%] sm:w-[640px] lg:left-[-3.5rem] lg:w-[780px] lg:translate-x-0 lg:translate-y-[12%] max-lg:static max-lg:inset-auto max-lg:mx-auto max-lg:block max-lg:h-auto max-lg:w-full max-lg:max-w-full max-lg:translate-none max-lg:object-contain"
             />
           </div>
         }

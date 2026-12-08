@@ -90,7 +90,7 @@ function FeatureHero({
       {bleed}
       <div
         className={cn(
-          "relative z-10 mx-auto grid min-h-[650px] w-full max-w-7xl grid-cols-1 [grid-template-areas:'content'_'media'] lg:grid-cols-2 lg:[grid-template-areas:'content_media']",
+          "relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 [grid-template-areas:'content'_'media'] lg:min-h-[650px] lg:grid-cols-2 lg:[grid-template-areas:'content_media']",
           gridClassName,
         )}
       >
@@ -108,7 +108,7 @@ function FeatureHeroContent({
     <div
       data-slot="feature-hero-content"
       className={cn(
-        "relative z-10 flex flex-col justify-center px-6 py-16 sm:px-10 lg:px-16 lg:py-28 lg:pt-40 [grid-area:content]",
+        "relative z-10 flex flex-col justify-center px-5 pt-24 pb-6 sm:px-10 sm:pt-28 sm:pb-8 lg:px-16 lg:pt-40 lg:pb-28 [grid-area:content]",
         className,
       )}
       {...props}
@@ -124,7 +124,7 @@ function FeatureHeroMedia({
     <div
       data-slot="feature-hero-media"
       className={cn(
-        "relative flex h-full min-h-0 w-full items-center justify-center overflow-hidden p-0 [grid-area:media]",
+        "relative flex h-auto min-h-0 w-full items-center justify-center overflow-hidden p-0 [grid-area:media] lg:h-full",
         className,
       )}
       {...props}

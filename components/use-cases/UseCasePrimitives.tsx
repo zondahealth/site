@@ -823,7 +823,7 @@ export function UseCaseHero({
           ) : null}
           <h1
             className={cn(
-              "font-display text-5xl font-semibold leading-[1.04] tracking-[-0.045em]",
+              "text-balance font-display text-[1.75rem] font-semibold leading-[1.12] tracking-[-0.03em] sm:text-4xl sm:leading-[1.06] lg:text-5xl lg:leading-[1.04] lg:tracking-[-0.045em]",
               inverse ? "text-white" : "text-foreground",
             )}
           >
@@ -831,7 +831,7 @@ export function UseCaseHero({
           </h1>
           <p
             className={cn(
-              "mt-2 text-lg leading-7",
+              "mt-3 text-base leading-6 sm:text-lg sm:leading-7",
               inverse ? "text-white/72" : "text-foreground/80",
             )}
           >

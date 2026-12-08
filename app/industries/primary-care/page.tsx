@@ -255,7 +255,7 @@ export default async function PrimaryCarePage() {
         // DECISIÓN NAV-2: confirmar URL de la app; si no se confirma, apuntar a /contact.
         mediaClassName="overflow-visible"
         media={
-          <div className="relative h-[300px] w-full sm:h-[400px] lg:h-full">
+          <div className="relative w-full px-4 pb-6 lg:h-full lg:px-0 lg:pb-0">
             <Image
               src="/assets/industries/primary-care/salita.png"
               alt={tr(
@@ -267,7 +267,7 @@ export default async function PrimaryCarePage() {
               height={887}
               priority
               sizes="(min-width: 1024px) 1200px, 100vw"
-              className="absolute top-1/2 left-1/2 h-auto w-[min(100%,680px)] max-w-none -translate-x-1/2 -translate-y-1/2 object-contain sm:w-[min(100%,820px)] lg:top-[62%] lg:left-0 lg:w-[min(1200px,calc(50vw+11rem))] lg:translate-x-0 lg:-translate-y-1/2"
+              className="absolute top-1/2 left-1/2 h-auto w-[min(100%,680px)] max-w-none -translate-x-1/2 -translate-y-1/2 object-contain sm:w-[min(100%,820px)] lg:top-[62%] lg:left-0 lg:w-[min(1200px,calc(50vw+11rem))] lg:translate-x-0 lg:-translate-y-1/2 max-lg:static max-lg:inset-auto max-lg:mx-auto max-lg:block max-lg:h-auto max-lg:w-full max-lg:max-w-full max-lg:translate-none max-lg:object-contain"
             />
           </div>
         }

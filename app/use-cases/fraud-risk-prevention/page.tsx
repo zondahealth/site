@@ -421,7 +421,7 @@ export default async function FraudRiskPreventionPage() {
         mediaClassName="overflow-visible"
         contentClassName="lg:pt-32 lg:pb-20"
         media={
-          <div className="relative h-[340px] w-full sm:h-[480px] lg:h-full">
+          <div className="relative w-full px-4 pb-6 lg:h-full lg:px-0 lg:pb-0">
             <Image
               src="/assets/solutions/fraud/hero.png"
               alt={tr(
@@ -433,7 +433,7 @@ export default async function FraudRiskPreventionPage() {
               height={1009}
               priority
               sizes="(min-width: 1024px) 820px, 90vw"
-              className="absolute bottom-0 left-1/2 h-auto w-full max-w-none -translate-x-1/2 sm:w-[620px] lg:left-auto lg:w-[min(800px,calc(50vw+1rem))] lg:translate-x-0 lg:right-[calc(min(0px,(80rem-100vw)/2)+1rem)]"
+              className="absolute bottom-0 left-1/2 h-auto w-full max-w-none -translate-x-1/2 sm:w-[620px] lg:left-auto lg:w-[min(800px,calc(50vw+1rem))] lg:translate-x-0 lg:right-[calc(min(0px,(80rem-100vw)/2)+1rem)] max-lg:static max-lg:inset-auto max-lg:mx-auto max-lg:block max-lg:h-auto max-lg:w-full max-lg:max-w-full max-lg:translate-none max-lg:object-contain"
             />
           </div>
         }

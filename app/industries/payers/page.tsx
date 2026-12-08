@@ -420,7 +420,7 @@ export default async function PayersPage() {
         primary={{ label: tr(locale, "Hablemos", "Let's talk"), href: "/contact" }}
         mediaClassName="overflow-visible"
         media={
-          <div className="relative h-[340px] w-full sm:h-[460px] lg:h-full">
+          <div className="relative w-full px-4 pb-6 lg:h-full lg:px-0 lg:pb-0">
             <Image
               src="/assets/industries/payers/hero.png"
               alt={tr(
@@ -432,7 +432,7 @@ export default async function PayersPage() {
               height={1099}
               priority
               sizes="(min-width: 1024px) 720px, 90vw"
-              className="absolute bottom-0 left-1/2 h-auto w-[min(100%,560px)] max-w-none -translate-x-1/2 object-contain sm:w-[640px] lg:left-[-2.25rem] lg:w-[720px] lg:translate-x-0"
+              className="absolute bottom-0 left-1/2 h-auto w-[min(100%,560px)] max-w-none -translate-x-1/2 object-contain sm:w-[640px] lg:left-[-2.25rem] lg:w-[720px] lg:translate-x-0 max-lg:static max-lg:inset-auto max-lg:mx-auto max-lg:block max-lg:h-auto max-lg:w-full max-lg:max-w-full max-lg:translate-none max-lg:object-contain"
             />
           </div>
         }

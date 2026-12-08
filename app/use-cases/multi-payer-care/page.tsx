@@ -276,7 +276,7 @@ export default async function MultiPayerCarePage() {
         }}
         mediaClassName="overflow-visible"
         media={
-          <div className="flex h-full w-full items-center justify-center px-2 pt-16 pb-4 sm:pt-20 lg:px-0 lg:pt-24">
+          <div className="flex h-auto w-full items-center justify-center px-2 pt-2 pb-4 lg:h-full lg:px-0 lg:pt-24">
             <Image
               src="/assets/solutions/multipayer/hero.png"
               alt={tr(

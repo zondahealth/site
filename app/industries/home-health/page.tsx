@@ -208,7 +208,7 @@ export default async function HomeHealthPage() {
         primary={{ label: tr(locale, "Hablemos", "Let's talk"), href: "/contact" }}
         mediaClassName="overflow-visible"
         media={
-          <div className="relative h-[340px] w-full sm:h-[460px] lg:h-full">
+          <div className="relative w-full px-4 pb-6 lg:h-full lg:px-0 lg:pb-0">
             <Image
               src="/assets/industries/home-health/hero.png"
               alt={tr(
@@ -220,7 +220,7 @@ export default async function HomeHealthPage() {
               height={972}
               priority
               sizes="(min-width: 1024px) 980px, 100vw"
-              className="absolute top-1/2 left-1/2 h-auto w-full max-w-none -translate-x-1/2 -translate-y-1/2 object-contain sm:w-[min(640px,100%)] lg:left-auto lg:w-[calc(50vw+2.5rem)] lg:translate-x-0 lg:right-[calc(min(80rem,100vw)/2-50vw+0.5rem)]"
+              className="absolute top-1/2 left-1/2 h-auto w-full max-w-none -translate-x-1/2 -translate-y-1/2 object-contain sm:w-[min(640px,100%)] lg:left-auto lg:w-[calc(50vw+2.5rem)] lg:translate-x-0 lg:right-[calc(min(80rem,100vw)/2-50vw+0.5rem)] max-lg:static max-lg:inset-auto max-lg:mx-auto max-lg:block max-lg:h-auto max-lg:w-full max-lg:max-w-full max-lg:translate-none max-lg:object-contain"
             />
           </div>
         }

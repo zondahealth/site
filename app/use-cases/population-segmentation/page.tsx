@@ -163,7 +163,7 @@ export default async function PopulationSegmentationPage() {
         primary={{ label: tr(locale, "Hablemos", "Let's talk"), href: "/contact" }}
         mediaClassName="overflow-visible"
         media={
-          <div className="flex w-full items-center justify-center px-[8.4%] pt-16 pb-6 sm:pt-20 lg:pt-24 lg:pb-10">
+          <div className="flex w-full items-center justify-center px-4 pt-2 pb-6 lg:px-[8.4%] lg:pt-24 lg:pb-10">
             <div className="relative w-full">
               <Image
                 src="/assets/solutions/segmentation/hero.png"

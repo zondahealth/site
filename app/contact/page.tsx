@@ -41,11 +41,11 @@ export default async function ContactPage() {
           <div
             data-slot="contact-hero-illustration"
             aria-hidden="true"
-            className="relative h-[120px] w-full max-w-3xl sm:h-[150px] lg:h-[180px]"
+            className="relative h-24 w-full max-w-3xl sm:h-[150px] lg:h-[180px]"
           />
 
           <header className="max-w-3xl text-center">
-            <h1 className="font-display text-[clamp(2.75rem,6.5vw,5.25rem)] font-semibold leading-[1.02] tracking-[-0.05em] text-foreground">
+            <h1 className="text-balance font-display text-[clamp(1.85rem,8vw,5.25rem)] font-semibold leading-[1.08] tracking-[-0.04em] text-foreground sm:leading-[1.02] sm:tracking-[-0.05em]">
               {tr(
                 locale,
                 "Hablemos de tus datos de salud",

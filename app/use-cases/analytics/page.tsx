@@ -248,7 +248,7 @@ export default async function AnalyticsPage() {
         primary={{ label: tr(locale, "Hablemos", "Let's talk"), href: "/contact" }}
         mediaClassName="overflow-visible"
         media={
-          <div className="flex h-full w-full items-end justify-center px-4 pt-28 sm:px-6 sm:pt-32 lg:justify-start lg:px-0">
+          <div className="flex h-auto w-full items-end justify-center px-4 pt-2 lg:h-full lg:justify-start lg:px-0 lg:pt-28">
             <Image
               src="/assets/solutions/analitics/hero.png"
               alt={tr(

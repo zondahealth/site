@@ -408,7 +408,7 @@ export default async function MedicalAssociationsPage() {
         primary={{ label: tr(locale, "Hablemos", "Let's talk"), href: "/contact" }}
         mediaClassName="overflow-visible"
         media={
-          <div className="relative h-[420px] w-full sm:h-[520px] lg:h-full">
+          <div className="relative w-full px-4 pb-6 lg:h-full lg:px-0 lg:pb-0">
             <Image
               src="/assets/industries/medical-associations/hero.png"
               alt={tr(
@@ -420,7 +420,7 @@ export default async function MedicalAssociationsPage() {
               height={882}
               priority
               sizes="(min-width: 1024px) 1680px, 100vw"
-              className="absolute top-1/2 left-1/2 h-auto w-[min(130.24%,722px)] max-w-none -translate-x-1/2 -translate-y-1/2 object-contain object-left sm:w-[min(103.84%,950px)] lg:top-auto lg:bottom-0 lg:left-[-1rem] lg:h-[75.68%] lg:w-auto lg:translate-x-0 lg:translate-y-[2%]"
+              className="absolute top-1/2 left-1/2 h-auto w-[min(130.24%,722px)] max-w-none -translate-x-1/2 -translate-y-1/2 object-contain object-left sm:w-[min(103.84%,950px)] lg:top-auto lg:bottom-0 lg:left-[-1rem] lg:h-[75.68%] lg:w-auto lg:translate-x-0 lg:translate-y-[2%] max-lg:static max-lg:inset-auto max-lg:mx-auto max-lg:block max-lg:h-auto max-lg:w-full max-lg:max-w-full max-lg:translate-none max-lg:object-contain max-lg:object-center"
             />
           </div>
         }

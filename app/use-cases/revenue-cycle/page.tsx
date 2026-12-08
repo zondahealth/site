@@ -250,7 +250,7 @@ export default async function RevenueCyclePage() {
           href: "/contact",
         }}
         media={
-          <div className="flex h-full w-full items-center justify-center px-4 pt-20 pb-6 sm:px-6 sm:pt-24">
+          <div className="flex h-auto w-full items-center justify-center px-4 pt-2 pb-6 lg:h-full lg:px-6 lg:pt-20">
             <Image
               src="/assets/solutions/payments/hero.png"
               alt={tr(
