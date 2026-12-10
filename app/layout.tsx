@@ -7,6 +7,7 @@ import { LanguageProvider } from "@/components/LanguageProvider";
 import { getLocale } from "@/lib/i18n";
 import { shareImage } from "@/lib/share-image";
 import { tr } from "@/lib/translate";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -70,6 +71,7 @@ export default async function RootLayout({
           {children}
           <Footer />
         </LanguageProvider>
+        <Analytics />
       </body>
     </html>
   );
